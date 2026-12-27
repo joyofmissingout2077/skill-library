@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Workshop: learn to write AI skills · Grace&#x27;s Skill Library</title>
+<meta name="description" content="Step-by-step lessons on writing AI skills (SKILL.md) that improve your work: anatomy, a worked example, naming for discovery, and testing.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skill Workshop: learn to write AI skills · Grace&#x27;s Skill Library">
+<meta property="og:description" content="Step-by-step lessons on writing AI skills (SKILL.md) that improve your work: anatomy, a worked example, naming for discovery, and testing.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<section class="page-head workshop-hero">
+  <p class="eyebrow">Skill Workshop</p>
+  <h1>How to create skills that actually work</h1>
+  <p class="lede">Everything I've learned about building with AI.</p>
+  <nav class="col-nav" aria-label="Sections"><span class="guide-wrap"><span class="guide-tip" aria-hidden="true">Start here ↓</span><a class="col-chip col-chip-guide" style="--c:#C4562A" href="#how-skills-work">How skills work</a></span><a class="col-chip" style="--c:#5E7A2E" href="#skill-workshop">Write your own skill</a><a class="col-chip" style="--c:#3E6B8A" href="#llm-notebook">LLM Notebook</a><a class="col-chip" style="--c:#C4562A" href="#seven-rules">07 Rules</a></nav>
+  <a class="hero-down" href="#how-skills-work">Start reading ↓</a>
+</section>
+<section class="block col-section" id="how-skills-work" style="--c:#C4562A">
+  <p class="eyebrow">Start here</p>
+  <div class="block-head"><h2>How skills work</h2><span class="muted">4 articles</span></div>
+  <p class="muted col-blurb">What happens inside the model when a skill runs, and what that means for how you write one.</p>
+  <div class="lessons lessons-grid" style=""><a class="lesson lesson-big" style="--c:#C4562A" href="/skill-library/resources/what-happens-when-claude-reads-a-skill/"><span class="lesson-no">6 min read</span><span class="lesson-title">What actually happens when Claude uses a skill</span><span class="lesson-sum">The agent loop behind every skill, and why a written procedure makes Claude more reliable.</span></a><a class="lesson lesson-big lesson-guide" style="--c:#C4562A" href="/skill-library/resources/context-is-everything/"><span class="guide-tip card-tip" aria-hidden="true">Start here ↓</span><span class="lesson-no">7 min read</span><span class="lesson-title">Context is everything: how an LLM decides what to write</span><span class="lesson-sum">A model writes from what&#x27;s in front of it. That is why the steps in a skill matter.</span></a><a class="lesson lesson-big" style="--c:#C4562A" href="/skill-library/resources/skills-tools-mcp-rag-memory/"><span class="lesson-no">7 min read</span><span class="lesson-title">Skills, tools, MCP, RAG and memory: what&#x27;s the difference?</span><span class="lesson-sum">One question tells them apart: what text does each put into the model, and when?</span></a><a class="lesson lesson-big" style="--c:#C4562A" href="/skill-library/resources/harness-dont-ask-the-model/"><span class="lesson-no">6 min read</span><span class="lesson-title">Harness: don&#x27;t ask the model to check what code can check</span><span class="lesson-sum">Let code check what code can check, and save the model&#x27;s judgement for the rest.</span></a></div>
+</section><section class="block col-section" id="skill-workshop" style="--c:#5E7A2E">
+  <p class="eyebrow">Skill Workshop</p>
+  <div class="block-head"><h2>Write your own skill</h2><span class="muted">4 articles</span></div>
+  <p class="muted col-blurb">How to create a skill, a worked example built from a real research method, what the most popular skills do well, and how to test yours before you rely on it.</p>
+  <div class="lessons lessons-grid" style=""><a class="lesson lesson-big" style="--c:#5E7A2E" href="/skill-library/resources/how-to-create-a-skill/"><span class="lesson-no">10 min read</span><span class="lesson-title">How to create a skill</span><span class="lesson-sum">From a job you keep repeating to a tested SKILL.md, the way Anthropic recommends.</span></a><a class="lesson lesson-big" style="--c:#5E7A2E" href="/skill-library/resources/write-your-first-skill/"><span class="lesson-no">12 min read</span><span class="lesson-title">Write your first skill: turning a research method into a skill</span><span class="lesson-sum">How a sociologist&#x27;s research method became a skill, and what the method revealed.</span></a><a class="lesson lesson-big" style="--c:#5E7A2E" href="/skill-library/resources/anatomy-of-a-skill/"><span class="lesson-no">9 min read</span><span class="lesson-title">The anatomy of a skill people actually use</span><span class="lesson-sum">What the most-used skills on GitHub get right, and what to borrow.</span></a><a class="lesson lesson-big" style="--c:#5E7A2E" href="/skill-library/resources/test-before-you-ship/"><span class="lesson-no">7 min read</span><span class="lesson-title">Test a skill before you ship it</span><span class="lesson-sum">A real dry run, what it got right, and the one change it forced.</span></a></div>
+</section><section class="block col-section" id="llm-notebook" style="--c:#3E6B8A">
+  <p class="eyebrow">Study notes</p>
+  <div class="block-head"><h2>LLM Notebook</h2><span class="muted">12 articles</span></div>
+  <p class="muted col-blurb">My notes on how large language models work, from next-word prediction to training, alignment and evaluation.</p>
+  <h3 class="series-title" style="--c:#3E6B8A;">How LLMs work</h3><div class="lessons lessons-grid" style=""><a class="lesson lesson-big" style="--c:#3E6B8A" href="/skill-library/resources/how-an-llm-predicts-the-next-word/"><span class="lesson-no">6 min read</span><span class="lesson-title">How Does an LLM Predict the Next Word? Probability, Temperature and Sampling Explained</span><span class="lesson-sum">One token at a time, from a probability distribution. Temperature decides how adventurous it gets.</span></a><a class="lesson lesson-big" style="--c:#3E6B8A" href="/skill-library/resources/from-word2vec-to-gpt/"><span class="lesson-no">7 min read</span><span class="lesson-title">From word2vec to GPT: A Short History of Language Models, Deep Learning and the Transformer</span><span class="lesson-sum">From word vectors to GPT-4 in a few steps, and why the Transformer won.</span></a><a class="lesson lesson-big" style="--c:#3E6B8A" href="/skill-library/resources/inside-the-transformer/"><span class="lesson-no">9 min read</span><span class="lesson-title">Inside the Transformer: Encoder, Decoder and Attention Explained Step by Step</span><span class="lesson-sum">Follow one sentence, J&#x27;ai un chat, through the encoder, the decoder and attention.</span></a><a class="lesson lesson-big" style="--c:#3E6B8A" href="/skill-library/resources/how-gpt-is-trained/"><span class="lesson-no">8 min read</span><span class="lesson-title">How Is GPT Trained? Pretraining, Fine-Tuning, RLHF and Inference Explained</span><span class="lesson-sum">Pretraining, fine-tuning, RLHF and what happens when you press send.</span></a></div><h3 class="series-title" style="--c:#7A4E8A;--sec: var(--tint-yellow);">Beyond the basics</h3><div class="lessons lessons-grid" style="--sec: var(--tint-yellow);"><a class="lesson lesson-big" style="--c:#7A4E8A" href="/skill-library/resources/inference-time-tricks-and-agents/"><span class="lesson-no">7 min read</span><span class="lesson-title">Inference-time tricks and AI agents, explained in plain English</span><span class="lesson-sum">What still changes after training ends, and what turns a model into an agent.</span></a><a class="lesson lesson-big" style="--c:#7A4E8A" href="/skill-library/resources/alignment-who-are-we-aligning-to/"><span class="lesson-no">7 min read</span><span class="lesson-title">AI alignment explained: who are we aligning models to?</span><span class="lesson-sum">RLHF, DPO and their costs, and the open question of whose preferences count.</span></a><a class="lesson lesson-big" style="--c:#7A4E8A" href="/skill-library/resources/evaluating-llms/"><span class="lesson-no">6 min read</span><span class="lesson-title">How do we evaluate LLMs? The Turing test, emergence and bias benchmarks</span><span class="lesson-sum">Why the Turing test falls short, four meanings of &quot;emergence&quot;, and the bias benchmarks.</span></a><a class="lesson lesson-big" style="--c:#7A4E8A" href="/skill-library/resources/cnn-rnn-and-transformers/"><span class="lesson-no">7 min read</span><span class="lesson-title">CNN vs RNN vs Transformer: how neural networks read text</span><span class="lesson-sum">Three ways a network reads a sentence, with XiaoIce as the RNN example.</span></a></div><h3 class="series-title" style="--c:#C2577E;">ML Crash Course notes</h3><div class="lessons lessons-grid" style=""><a class="lesson lesson-big" style="--c:#C2577E" href="/skill-library/resources/loss-and-gradient-descent/"><span class="lesson-no">7 min read</span><span class="lesson-title">Loss, Gradient Descent and Learning Rate, Explained Simply</span><span class="lesson-sum">How a model measures its mistakes, then makes them smaller, step by step.</span></a><a class="lesson lesson-big" style="--c:#C2577E" href="/skill-library/resources/logistic-regression-and-classification-metrics/"><span class="lesson-no">8 min read</span><span class="lesson-title">Logistic Regression, Precision, Recall and AUC: A Plain-English Guide</span><span class="lesson-sum">From a score to a yes or no, and how precision, recall and AUC judge it.</span></a><a class="lesson lesson-big" style="--c:#C2577E" href="/skill-library/resources/data-and-features/"><span class="lesson-no">8 min read</span><span class="lesson-title">Features, Labels and Data Quality in Machine Learning</span><span class="lesson-sum">Good models start with good labels. Features, agreement and imbalanced classes.</span></a><a class="lesson lesson-big" style="--c:#C2577E" href="/skill-library/resources/overfitting-and-regularization/"><span class="lesson-no">7 min read</span><span class="lesson-title">Overfitting, Generalization and Regularization, Explained</span><span class="lesson-sum">Why a model that aces training can fail on new data, and how to stop it.</span></a></div>
+</section><section class="block col-section rules-section" id="seven-rules" style="--c:#C4562A">
+  <p class="eyebrow">What I learned</p>
+  <div class="block-head"><h2>07 Rules</h2><span class="muted">How to write a SKILL.md that actually works.</span></div>
+  <div class="rules"><div class="rule"><span class="rule-no">01</span><h3>Improve the capability, not the list of prohibitions</h3><p>More rules don&#x27;t necessarily make an AI Skill better. When an output fails, I now try to understand the underlying problem before adding another instruction. The goal is to improve what the Skill can do, not just teach it to avoid past mistakes.</p></div><div class="rule"><span class="rule-no">02</span><h3>A bad output is evidence, not an instruction</h3><p>When an AI Skill produces a weak result, I don&#x27;t immediately add another rule. First, I look at the task, context and instructions. A bad output is a clue to investigate, not automatically a new requirement.</p></div><div class="rule"><span class="rule-no">03</span><h3>Define what good looks like before you optimise</h3><p>I&#x27;ve seen people spend hours improving a Skill without agreeing on what a good result means. If the quality target is vague, every change becomes a matter of opinion. Define the expected outcome before refining the instructions.</p></div><div class="rule"><span class="rule-no">04</span><h3>Keep the context that explains the failure</h3><p>An AI response can be difficult to evaluate in isolation. The original task, available context and relevant instructions may explain why it failed. I prefer to review the whole picture before deciding what needs to change.</p></div><div class="rule"><span class="rule-no">05</span><h3>Test the change against more than one example</h3><p>A Skill improvement that fixes one example may break another. I try to test changes against the original problem, a different but related task, and cases the Skill already handled well. One successful example isn&#x27;t enough.</p></div><div class="rule"><span class="rule-no">06</span><h3>Examples should teach a pattern, not dictate an answer</h3><p>Examples help AI understand what good output looks like. But too many fixed examples can encourage imitation instead of judgement. I prefer to explain the principle first, then use examples to clarify what it means in practice.</p></div><div class="rule"><span class="rule-no">07</span><h3>Separate a proposal from a verified improvement</h3><p>AI can produce a very convincing rewrite of a Skill. But a cleaner instruction isn&#x27;t necessarily a better one. I treat suggested edits as hypotheses, review what changed, and test the result before accepting it.</p></div></div>
+</section>
+<a class="to-top" id="toTop" href="#main" hidden>↑ Back to top</a>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

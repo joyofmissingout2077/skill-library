@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citation Formatter: Fixes a messy reference list into APA, Harvard or GB/T · AI skill</title>
+<meta name="description" content="Turns a messy reference list into clean APA, Harvard, Chicago, MLA, IEEE or GB/T 7714 references and checks every in-text citation against it. Free AI skill.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/skills/citation-formatter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Citation Formatter: Fixes a messy reference list into APA, Harvard or GB/T · AI skill">
+<meta property="og:description" content="Turns a messy reference list into clean APA, Harvard, Chicago, MLA, IEEE or GB/T 7714 references and checks every in-text citation against it. Free AI skill.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/skills/citation-formatter/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="skills/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/" aria-current=page>Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/skills/">Catalog</a> / <a href="/skill-library/skills/?field=writing">Writing, Editing &amp; Social Media</a> / <span>Citation Formatter</span></nav>
+<article class="skill">
+  <header class="skill-card" style="--c:#6E7F3E">
+    <span class="card-hole" aria-hidden="true"></span>
+    <div class="card-top"><span class="call">WR-03</span><span class="card-field">Writing, Editing &amp; Social Media</span><span class="stamp stamp-free">Free</span></div>
+    <h1>Citation Formatter</h1>
+    <p class="skill-tag">Fixes a messy reference list into APA, Harvard or GB/T</p>
+    <p class="skill-sum">Turns a messy reference list into clean APA, Harvard, Chicago, MLA, IEEE or GB/T 7714 references and checks every in-text citation against it.</p>
+    <dl class="skill-lines"><div><dt>Input</dt><dd>A messy reference list, in-text citations or the full manuscript, and the target style</dd></div><div><dt>Output</dt><dd>Formatted reference list, in-text citation cross-check, list of entries with missing information, summary of changes</dd></div><div><dt>Method</dt><dd>Published rules of APA 7, Harvard, Chicago author-date, MLA 9, IEEE and GB/T 7714</dd></div></dl><p class="soon-note"><b>Coming soon.</b> This skill will be free to install here once it is ready.</p>
+  </header>
+  
+  
+  <section id="install" class="skill-sec"><h2>Install</h2><p class="soon-note"><b>Coming soon.</b></p></section><section class="skill-sec"><h2>How it works</h2><ol class="skill-steps"><li><b>Clarify in one message, with defaults</b></li><li><b>Parse each entry</b> <span>Split every reference into fields: authors, year, title, container (journal, book, site), volume, issue, pages or article number, publisher, DOI or URL,…</span></li><li><b>Format to the style</b> <span>Apply the style&#x27;s rules for order, punctuation, capitalisation, italics, author count and &#x27;et al.&#x27;, DOI format and sorting (alphabetical or numbered by…</span></li><li><b>Cross-check in-text citations</b> <span>Match each in-text citation to a reference by author and year (or number).</span></li><li><b>Report what&#x27;s missing</b> <span>List every [missing] field and possible duplicates, with what the user should look up and where (the article&#x27;s first page, the publisher&#x27;s page, Crossref).</span></li></ol></section><section class="skill-sec"><h2>The full instructions</h2><p class="soon-note"><b>Coming soon.</b></p></section>
+  <section class="skill-sec"><h2>Search terms</h2><p class="muted">APA 7 reference formatter, citation generator, Harvard referencing, check citations against reference list, GB/T 7714 format</p></section>
+  <section class="skill-sec"><h2>In the same folder</h2><div class="cards cards-3"><a class="card" href="/skill-library/skills/human-writing/" data-field="writing" data-name="human-writing" style="--c:#6E7F3E">
+  <svg class="sk-icon" viewBox="0 0 120 72" aria-hidden="true"><g filter="url(#rough)"><path d="M16 8h62v58H16z"/><path class="i2" d="M24 20h46M24 54h34"/><path d="M24 40h46"/><path class="i2" d="M22 42l50-4"/><path class="i2" d="M26 30c5-5 8 3 13-1s8 3 13-1 8 3 13 0"/><path d="M86 50l18-28 6 4-18 28-8 3z"/></g></svg>
+  <span class="card-hole" aria-hidden="true"></span>
+  <span class="card-top"><span class="call">WR-01</span><span class="card-field">Writing, Editing &amp; Social Media</span><span class="stamp stamp-free">Free</span></span>
+  <span class="card-title">Human Writing</span>
+  <span class="card-tag">Takes the AI tone out of a draft, and keeps every fact</span>
+  
+  <span class="card-lines"><span><b>Input</b>A draft that sounds AI-written: an email, essay, post, report, bio or cover letter</span><span><b>Output</b>A plain rewrite with every fact kept, a list of each change and the pattern it fixed, and claims flagged as needing a source</span></span>
+</a><a class="card" href="/skill-library/skills/academic-polish/" data-field="writing" data-name="academic-polish" style="--c:#6E7F3E">
+  <svg class="sk-icon" viewBox="0 0 120 72" aria-hidden="true"><g filter="url(#rough)"><path d="M60 14l44 16-44 16-44-16z"/><path d="M34 37v14c8 8 44 8 52 0V37"/><path class="i2" d="M100 32v18"/></g></svg>
+  <span class="card-hole" aria-hidden="true"></span>
+  <span class="card-top"><span class="call">WR-02</span><span class="card-field">Writing, Editing &amp; Social Media</span><span class="stamp stamp-free">Free</span></span>
+  <span class="card-title">Academic Polish</span>
+  <span class="card-tag">Turns rough paper paragraphs into clear academic English</span>
+  
+  <span class="card-lines"><span><b>Input</b>Paragraphs you wrote for a thesis chapter, paper or essay, plus the degree level or target journal</span><span><b>Output</b>Polished text, a change log by category (grammar, clarity, concision, hedging, signposting), recurring error patterns, and questions on argument flow</span></span>
+</a></div></section>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

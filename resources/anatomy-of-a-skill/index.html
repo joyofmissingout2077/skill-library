@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The anatomy of a skill people actually use · Skill Workshop</title>
+<meta name="description" content="What the most-used skills on GitHub get right, and what to borrow.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/anatomy-of-a-skill/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The anatomy of a skill people actually use · Skill Workshop">
+<meta property="og:description" content="What the most-used skills on GitHub get right, and what to borrow.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/anatomy-of-a-skill/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#skill-workshop">Write your own skill</a></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">Write your own skill · 9 min read</p><h1>The anatomy of a skill people actually use</h1><p class="lede">What the most-used skills on GitHub get right, and what to borrow.</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>The fastest way to learn to write skills is to read good ones. Thousands of skills are now public, and a handful have been installed hundreds of thousands of times. They aren't popular because they're long or clever. They're popular because each one makes a few strong decisions.</p>
+<p>Here are six worth studying, and the pattern each one teaches.</p>
+<h2 id="the-most-popular-skill-collections">The most popular skill collections</h2>
+<p>Star counts are from GitHub in November 2026, and install counts from the <a href="https://skills.sh/">skills.sh</a> leaderboard. Both change daily, so read them as a sense of scale.</p>
+<table>
+<thead>
+<tr>
+<th>Collection</th>
+<th>Stars</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></td>
+<td>~318k</td>
+<td>Matt Pocock's skills for planning, coding and learning: <code>grill-me</code>, <code>tdd</code>, <code>teach</code>, <code>handoff</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/obra/superpowers">obra/superpowers</a></td>
+<td>~314k</td>
+<td>A full software-development method as skills: brainstorming, writing plans, TDD, systematic debugging</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/skills">anthropics/skills</a></td>
+<td>~189k</td>
+<td>Anthropic's official examples: documents (Word, Excel, PowerPoint, PDF), <code>frontend-design</code>, <code>skill-creator</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/blader/humanizer">blader/humanizer</a></td>
+<td>~66k</td>
+<td>One skill that removes the tell-tale patterns of AI writing</td>
+</tr>
+<tr>
+<td><a href="https://github.com/coreyhaines31/marketingskills">coreyhaines31/marketingskills</a></td>
+<td>~59k</td>
+<td>50+ marketing skills, from copywriting to pricing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-grill-me-one-sharp-job">1. <code>grill-me</code>: one sharp job</h2>
+<p><code>grill-me</code> is one of the most-installed skills on skills.sh, and it's only a few lines long. Its job is simple: interview you relentlessly about a plan or design until it holds up.</p>
+<p><strong>The pattern: one clear job, one clear behaviour.</strong> You don't need pages of instructions when the job is sharp. If you can't say what your skill does in one sentence, split it.</p>
+<h2 id="2-humanizer-a-catalogue-of-patterns-plus-a-loop">2. <code>humanizer</code>: a catalogue of patterns, plus a loop</h2>
+<p><code>humanizer</code> rewrites AI-sounding text so it reads like a person wrote it. Its core is a numbered list of AI-writing patterns (staged contrasts, forced triads, inflated claims), each with a before-and-after example, based on Wikipedia's "Signs of AI writing" guide. Then it gives a working loop: <strong>mark the tells → draft the rewrite → check what still sounds like AI → write the final version.</strong></p>
+<p><strong>The pattern: concrete examples beat abstract advice.</strong> "Write naturally" changes nothing. Dozens of named patterns with examples change everything. It also has strict rules about meaning: keep every fact, add none.</p>
+<h2 id="3-superpowers-a-whole-method-split-into-small-skills">3. <code>superpowers</code>: a whole method, split into small skills</h2>
+<p><code>superpowers</code> doesn't try to do everything in one file. It encodes a software-development method as a set of small skills that hand off to each other: <code>brainstorming</code> → <code>writing-plans</code> → <code>executing-plans</code>, with <code>test-driven-development</code>, <code>systematic-debugging</code> and <code>verification-before-completion</code> along the way. It even has <code>writing-skills</code>, a skill about writing skills.</p>
+<p><strong>The pattern: a method is a chain of small skills.</strong> Each skill stays short and focused, and the method lives in how they connect. This library does the same thing: <code>research-question-grill</code> → <code>sociology-deep-research</code> → <code>interview-guide</code> → <code>thematic-analysis</code> → <code>fact-check-draft</code>.</p>
+<h2 id="4-anthropics-document-skills-scripts-for-what-must-be-exact">4. Anthropic's document skills: scripts for what must be exact</h2>
+<p>The official Word, Excel, PowerPoint and PDF skills ship with <code>scripts/</code> folders: code for the fragile parts, like filling form fields or validating a document's structure. The <code>SKILL.md</code> tells Claude <em>when</em> to run each script, and Claude runs them without reading the code into its context.</p>
+<p><strong>The pattern: don't ask the model to do what code can do reliably.</strong> If a step must be exactly right every time, give it a script and have Claude check the script's output.</p>
+<h2 id="5-frontend-design-give-claude-a-point-of-view">5. <code>frontend-design</code>: give Claude a point of view</h2>
+<p><code>frontend-design</code> doesn't list CSS rules. It opens by casting Claude as the design lead at a studio known for distinctive work, for a client who "has already rejected proposals that felt cliché or templated." Then it explains <em>why</em> to ground design choices in the subject.</p>
+<p><strong>The pattern: for judgement-heavy work, set the standard, not the steps.</strong> Where many answers are valid, tell Claude what good looks like and why, then trust it.</p>
+<h2 id="6-marketingskills-shared-context-across-many-skills">6. <code>marketingskills</code>: shared context across many skills</h2>
+<p>Corey Haines' collection has one skill, <code>product-marketing</code>, that creates a single context document about your product, audience and positioning. Every other marketing skill reads it first, so you never explain your product twice.</p>
+<p><strong>The pattern: when skills share facts, store them once.</strong> If several of your skills need the same background (your company, your style guide, your research question), put it in one file they all read.</p>
+<h2 id="what-they-all-have-in-common">What they all have in common</h2>
+<p>Across all six, the same few things show up again and again:</p>
+<ol>
+<li><strong>A description that says what and when.</strong> Every one names the situations it's for, in the words people actually use.</li>
+<li><strong>One job per skill.</strong> Big methods are split into small skills that hand off.</li>
+<li><strong>Examples or named patterns, not vague advice.</strong></li>
+<li><strong>A clear finish line</strong>: a template, a checklist or a verification step.</li>
+<li><strong>Rules that protect the user</strong>: keep facts, don't invent, check before claiming success.</li>
+</ol>
+<h2 id="how-to-study-a-skill-yourself">How to study a skill yourself</h2>
+<p>Pick any skill on GitHub and read it with these questions:</p>
+<ul>
+<li>From the description alone, would I know when to use it?</li>
+<li>Can I find the steps in ten seconds?</li>
+<li>How does it know it's done?</li>
+<li>What does it refuse to do?</li>
+<li>What would break if I deleted half of it?</li>
+</ul>
+<p>Then read one of your own drafts with the same questions. To see how these patterns look in practice here, browse this library's <a href="../../skills/">catalog</a>.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>The most-used skills are short, focused and opinionated.</li>
+<li>Concrete examples and named patterns beat general advice.</li>
+<li>Split a big method into small skills that hand off to each other.</li>
+<li>Use scripts where results must be exact; use a point of view where judgement matters.</li>
+<li>Store shared context once, and let every skill read it.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#the-most-popular-skill-collections">The most popular skill collections</a></li><li><a href="#1-grill-me-one-sharp-job">1. grill-me: one sharp job</a></li><li><a href="#2-humanizer-a-catalogue-of-patterns-plus-a-loop">2. humanizer: a catalogue of patterns, plus a loop</a></li><li><a href="#3-superpowers-a-whole-method-split-into-small-skills">3. superpowers: a whole method, split into small skills</a></li><li><a href="#4-anthropics-document-skills-scripts-for-what-must-be-exact">4. Anthropic's document skills: scripts for what must be exact</a></li><li><a href="#5-frontend-design-give-claude-a-point-of-view">5. frontend-design: give Claude a point of view</a></li><li><a href="#6-marketingskills-shared-context-across-many-skills">6. marketingskills: shared context across many skills</a></li><li><a href="#what-they-all-have-in-common">What they all have in common</a></li><li><a href="#how-to-study-a-skill-yourself">How to study a skill yourself</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><a href="/skill-library/resources/write-your-first-skill/">← Write your first skill: turning a research method into a skill</a><a href="/skill-library/resources/test-before-you-ship/">Test a skill before you ship it →</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Does an LLM Predict the Next Word? Probability, Temperature and Sampling Explained · Skill Workshop</title>
+<meta name="description" content="One token at a time, from a probability distribution. Temperature decides how adventurous it gets.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/how-an-llm-predicts-the-next-word/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Does an LLM Predict the Next Word? Probability, Temperature and Sampling Explained · Skill Workshop">
+<meta property="og:description" content="One token at a time, from a probability distribution. Temperature decides how adventurous it gets.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/how-an-llm-predicts-the-next-word/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#llm-notebook">LLM Notebook</a> / <span>How LLMs work</span></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">LLM Notebook · How LLMs work · 6 min read</p><h1>How Does an LLM Predict the Next Word? Probability, Temperature and Sampling Explained</h1><p class="lede">One token at a time, from a probability distribution. Temperature decides how adventurous it gets.</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>When ChatGPT or Claude answers you, it can feel like talking to someone who understands. Underneath, the machine is doing something much simpler, over and over: guessing the next small piece of text. Once you see that, a lot of LLM behaviour makes sense, from why the same question gets different answers to why some settings make a model "more creative".</p>
+<h2 id="what-is-a-large-language-model-at-its-core">What is a large language model, at its core?</h2>
+<p>A large language model (LLM) is, at heart, a <strong>probability model</strong>. In more technical terms, it estimates the probability of a sequence of <strong>tokens</strong>.</p>
+<p>A <strong>token</strong> is the unit of text the model works with. It might be a whole word, part of a word, a single Chinese character or a punctuation mark. For simplicity, this article treats tokens as "words" or "characters".</p>
+<p>So the model's job is not to "know the answer". Its job is to answer one question very well: <em>given everything written so far, how likely is each possible next token?</em></p>
+<h2 id="what-happens-when-you-type-the-weather-today-is">What happens when you type "The weather today is"?</h2>
+<p>Say you type "The weather today is". The model calculates a probability for every token in its vocabulary as the next one. With made-up numbers for illustration:</p>
+<table>
+<thead>
+<tr>
+<th>Next word</th>
+<th>Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sunny</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>cold</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>nice</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>… thousands of others</td>
+<td>the remaining 35%</td>
+</tr>
+</tbody>
+</table>
+<p>This list is called a <strong>probability distribution</strong>: every option gets a share, and the shares add up to 100%.</p>
+<p>The model then picks one token, adds it to the end of the input, and predicts again. Written as a loop:</p>
+<pre><code>text = &quot;The weather today is&quot;
+repeat:
+    probabilities = model(text)        # a score for every possible next token
+    next_token = choose(probabilities) # pick one
+    text = text + next_token           # append it
+until the answer is finished
+</code></pre>
+<p>That is the whole generation process. A long, fluent answer is just this loop running hundreds of times. This style of model is called <strong>autoregressive</strong>: each new token depends on the ones it has already produced.</p>
+<h2 id="why-does-guessing-the-next-word-look-like-understanding">Why does guessing the next word look like understanding?</h2>
+<p>The key is <strong>scale</strong>. When a model has tens or hundreds of billions of <strong>parameters</strong> (the adjustable numbers inside it that are tuned during training), and it has been trained on an enormous amount of text, this "probability prediction" becomes remarkably accurate. Accurate enough that it feels as if the model really understands what you are saying.</p>
+<p>Take "The capital of France is". A model that has seen this pattern countless times will give "Paris" a very high probability. It has not looked anything up. The answer is simply the most likely continuation of everything it was trained on.</p>
+<p>Whether this counts as "understanding" is still debated. As a sociologist, I find it useful to remember what the model is actually reflecting: the patterns in the text it was trained on. Whose writing made it into that data, and whose did not, shapes what counts as "likely".</p>
+<h2 id="what-does-temperature-do">What does temperature do?</h2>
+<p>Once the model has its probability distribution, it still has to choose. <strong>Temperature</strong> is a setting that controls how adventurous that choice is.</p>
+<ul>
+<li><strong>Temperature 0 (the lowest):</strong> the model always picks the most probable token. The output is the most predictable. This suits work that needs precision, such as programming.</li>
+<li><strong>Higher temperature:</strong> the model is more willing to pick lower-probability tokens. The output is more varied and can feel more creative, but it is also less controllable. This is often used for creative tasks.</li>
+</ul>
+<p>Technically, temperature reshapes the distribution before sampling. A low temperature sharpens it, so the top choice dominates. A high temperature flattens it, so unlikely tokens get a bigger share.</p>
+<p>One caution: "higher temperature = more creativity" is a convenient shorthand, not a law. Research on story generation suggests temperature is only weakly linked to how novel the output is, and more clearly linked to the output becoming incoherent. Turning it up mostly adds randomness, not originality.</p>
+<h2 id="what-are-top-k-and-top-p-sampling">What are top-k and top-p sampling?</h2>
+<p><strong>Sampling</strong> means picking the next token at random, but in proportion to its probability. Two common methods limit which tokens are even allowed into the draw:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How it works</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Top-k sampling</strong></td>
+<td>Keep only the <em>k</em> most likely tokens, then sample among them.</td>
+<td>With k = 3 after "The weather today is", only sunny, cold and nice are allowed.</td>
+</tr>
+<tr>
+<td><strong>Top-p sampling</strong> (also called nucleus sampling)</td>
+<td>Keep adding tokens, from most to least likely, until their combined probability reaches <em>p</em>. Sample among those.</td>
+<td>With p = 0.65: sunny (30%) + cold (20%) + nice (15%) = 65%, so those three are kept.</td>
+</tr>
+</tbody>
+</table>
+<p>Top-p adapts to the situation. When the model is confident, a handful of tokens already reaches <em>p</em>, so the pool is small. When it is unsure, the pool grows. In practice, temperature and top-p or top-k are often used together.</p>
+<h2 id="what-this-means-when-you-write-a-skill">What this means when you write a skill</h2>
+<ul>
+<li><strong>The model continues text; it does not obey a hidden rulebook.</strong> Everything you put in a skill (the description, the steps, the examples) becomes part of the "text so far" that the next prediction is based on. Clear, specific wording makes the right continuation more likely.</li>
+<li><strong>Expect variation.</strong> Because output is sampled, the same skill can produce slightly different results on different runs. That is why you should test a skill several times, not once.</li>
+<li><strong>Put certainty where you need it in structure, not in hope.</strong> If a step must be exact (a file name, a JSON format, a fixed sequence), spell it out precisely, give an example, or have a script do it. Don't rely on the model happening to pick the right token every time.</li>
+</ul>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>An LLM is a probability model: it predicts how likely each possible next token is, given the text so far.</li>
+<li>Generation is a loop: predict, pick one token, append it, predict again.</li>
+<li>Scale (many parameters and huge amounts of training text) is what makes these predictions accurate enough to feel like understanding.</li>
+<li>Temperature controls how adventurous the choice is; 0 is the most predictable, higher values add variety and risk.</li>
+<li>Top-k and top-p limit the pool of candidate tokens before the model samples from it.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#what-is-a-large-language-model-at-its-core">What is a large language model, at its core?</a></li><li><a href="#what-happens-when-you-type-the-weather-today-is">What happens when you type "The weather today is"?</a></li><li><a href="#why-does-guessing-the-next-word-look-like-understanding">Why does guessing the next word look like understanding?</a></li><li><a href="#what-does-temperature-do">What does temperature do?</a></li><li><a href="#what-are-top-k-and-top-p-sampling">What are top-k and top-p sampling?</a></li><li><a href="#what-this-means-when-you-write-a-skill">What this means when you write a skill</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><span></span><a href="/skill-library/resources/from-word2vec-to-gpt/">From word2vec to GPT: A Short History of Language Models, Deep Learning and the Transformer →</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

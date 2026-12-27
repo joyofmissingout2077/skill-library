@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI alignment explained: who are we aligning models to? · Skill Workshop</title>
+<meta name="description" content="RLHF, DPO and their costs, and the open question of whose preferences count.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/alignment-who-are-we-aligning-to/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI alignment explained: who are we aligning models to? · Skill Workshop">
+<meta property="og:description" content="RLHF, DPO and their costs, and the open question of whose preferences count.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/alignment-who-are-we-aligning-to/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#llm-notebook">LLM Notebook</a> / <span>Beyond the basics</span></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">LLM Notebook · Beyond the basics · 7 min read</p><h1>AI alignment explained: who are we aligning models to?</h1><p class="lede">RLHF, DPO and their costs, and the open question of whose preferences count.</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>A freshly pre-trained model can complete sentences, but it isn't yet a helpful assistant. <strong>Alignment</strong> is the stage where it's tuned to behave the way people want: answering the question asked, declining harmful requests, being honest about uncertainty. The technical question is <em>how</em>. The more interesting question, for anyone who studies society, is <em>whose wants</em>.</p>
+<h2 id="who-did-instructgpt-align-to">Who did InstructGPT align to?</h2>
+<p>InstructGPT, the OpenAI model that paved the way for ChatGPT, is unusually candid about this. Its authors said the model was aligned to:</p>
+<ol>
+<li><strong>The training labelers</strong>, who wrote demonstrations and ranked answers;</li>
+<li><strong>The researchers</strong> who designed the study, and by proxy OpenAI as an organisation;</li>
+<li><strong>Customers</strong>, meaning what API users (and in some cases their end users) found valuable.</li>
+</ol>
+<p>That's a short list. A team of contracted labelers, one company's researchers and its paying customers stand in for "human preferences". This isn't a scandal; someone has to decide. But it's a reminder that "aligned" always means aligned <em>to someone</em>.</p>
+<p><strong>Constitutional AI</strong>, Anthropic's approach for Claude, makes part of that choice explicit. Instead of relying only on human rankings, the model is given a written set of principles (a "constitution"), critiques and revises its own answers against them, and AI-generated feedback based on those principles is used in training. The values are written down where people can read and argue with them.</p>
+<h2 id="how-does-learning-from-human-preferences-work">How does learning from human preferences work?</h2>
+<p>People find it much easier to compare two things than to rank a hundred. It's easier to say which of two wines you prefer than to order a whole cellar. The <strong>Bradley-Terry model</strong> is a statistical model built on this idea: from many observed pairwise comparisons ("A beat B"), it infers a score for each item.</p>
+<p>That's a natural fit for human feedback. Labelers see two answers to the same prompt and pick the better one. A <strong>reward model</strong> learns, Bradley-Terry style, to give higher scores to answers people tend to choose.</p>
+<p>Then <strong>PPO</strong> (<em>Proximal Policy Optimization</em>) takes over. PPO is a reinforcement learning algorithm, used when there's no single "correct label", only a reward signal. It nudges the model (the <em>policy</em>) towards high-reward answers while keeping each update small and stable, balancing trying new responses against repeating ones that already score well. Together this pipeline is called <strong>RLHF</strong>, reinforcement learning from human feedback.</p>
+<p>PPO's drawbacks, according to the notes:</p>
+<ul>
+<li>it needs a reward model or ongoing human labelling;</li>
+<li>it may need a lot of data to converge;</li>
+<li>its settings (hyperparameters) are not straightforward to tune.</li>
+</ul>
+<h2 id="what-is-dpo-and-why-did-it-catch-on">What is DPO, and why did it catch on?</h2>
+<p><strong>DPO</strong> (<em>Direct Preference Optimization</em>) skips the separate reward model. It trains the model directly on preference pairs: for each prompt, a <em>chosen</em> answer and a <em>rejected</em> one. It has become widely used, especially for open models, because it is simpler and cheaper than running PPO.</p>
+<p>If you fine-tune with DPO, you'll see two numbers in the training logs:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>What it measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rewards/chosen</code></td>
+<td>How much more likely the model now finds the chosen answers than the original (reference) model does, scaled by a setting called beta</td>
+</tr>
+<tr>
+<td><code>rewards/rejected</code></td>
+<td>The same, for the rejected answers</td>
+</tr>
+</tbody>
+</table>
+<p>What should happen? <strong>They should move apart.</strong> As training works, the model favours preferred answers more and rejected answers less.</p>
+<p>DPO isn't free of problems. It tends to overfit (learning the training pairs too literally), good preference data is hard to collect, and it still needs substantial computing power.</p>
+<h2 id="what-are-ipo-kto-and-orpo">What are IPO, KTO and ORPO?</h2>
+<p>Several variants try to fix DPO's weak spots:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Full name</th>
+<th>Motivation</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IPO</strong></td>
+<td>Identity Preference Optimisation</td>
+<td>DPO overfits</td>
+<td>Adds a regularisation term (a penalty that keeps learning in check) to the DPO loss</td>
+</tr>
+<tr>
+<td><strong>KTO</strong></td>
+<td>Kahneman-Tversky Optimisation</td>
+<td>Reduce biases and generalise how preference is learned</td>
+<td>Borrows from prospect theory in behavioural economics, which explains why people don't always maximise expected value; it maximises the <em>utility</em> of answers rather than the likelihood of preferences, and can learn from simple "good" or "bad" labels instead of pairs</td>
+</tr>
+<tr>
+<td><strong>ORPO</strong></td>
+<td>Odds Ratio Preference Optimisation</td>
+<td>Simplify the pipeline</td>
+<td>Combines ordinary fine-tuning and preference learning in one step, without a reference model</td>
+</tr>
+</tbody>
+</table>
+<p>Hugging Face's <strong>TRL</strong> (<em>Transformer Reinforcement Learning</em>) library and its <strong>Alignment Handbook</strong> provide working recipes for these methods.</p>
+<h2 id="what-makes-alignment-hard-in-practice">What makes alignment hard in practice?</h2>
+<ul>
+<li><strong>Resources.</strong> Fully training an 8-billion-parameter model such as Llama 3 can take more than 60 GB of GPU memory. Parameter-efficient methods help: <strong>LoRA</strong> (<em>Low-Rank Adaptation</em>) freezes the original weights and trains two small extra matrices, often around 1% of the parameters or fewer, which can be merged back in so the model runs no slower.</li>
+<li><strong>Catastrophic forgetting.</strong> Tuning on new data can erase what the model knew. Remedies: track performance on general-knowledge benchmarks, use regularisation (such as DeepMind's <em>elastic weight consolidation</em>), and mix general data in with your specialised data.</li>
+<li><strong>Alignment tax.</strong> Aligning to preferences can hurt performance on other tasks. InstructGPT's authors saw some drops but judged PPO a low-tax method.</li>
+<li><strong>Data quality.</strong> Make sure the data matches your real users, include edge cases, filter out texts that are too short, too long or off-topic, and remove near-duplicates. High-quality synthetic data from strong models (as in Stanford's Alpaca) is one option.</li>
+<li><strong>Evaluation.</strong> Building a custom way to judge whether alignment worked is itself complex.</li>
+</ul>
+<h2 id="is-alignment-the-same-as-censorship-the-debate">Is alignment the same as censorship? The debate</h2>
+<p>Advocates of so-called <strong>"uncensored models"</strong>, mostly from the open-source community, make four arguments:</p>
+<ol>
+<li><strong>Narrow values.</strong> Aligned models carry one fairly uniform value system, with little representation of other cultures.</li>
+<li><strong>Over-refusal.</strong> Models are often taught to avoid whole topics rather than answer well, so alignment slides into managing corporate risk.</li>
+<li><strong>Software freedom.</strong> In the spirit of Richard Stallman's free-software principles: if it's my model on my machine, I should be able to change it.</li>
+<li><strong>A base to build on.</strong> To design your own alignment, you need an unaligned instruction-tuned model to start from.</li>
+</ol>
+<p>The other side argues that removing safeguards makes misuse easier, and that refusals on some topics reflect real harms, not only corporate caution. Both sides agree on one thing: someone's values end up in the model. The disagreement is about who should get to choose them.</p>
+<h2 id="what-this-means-when-you-write-a-skill">What this means when you write a skill</h2>
+<ul>
+<li><strong>You are aligning, on a small scale.</strong> A skill tells Claude whose standards to follow for one job. Name them: "the APA 7th edition", "our style guide", "the reviewer's checklist".</li>
+<li><strong>Write principles down, constitution-style.</strong> Explicit rules in <code>SKILL.md</code> are easier to inspect and fix than taste you hope Claude will infer.</li>
+<li><strong>Show chosen and rejected examples.</strong> A good-versus-bad pair teaches more than a description, the same reason preference pairs work in DPO.</li>
+<li><strong>Watch for your own alignment tax.</strong> Strict rules for one task can make outputs worse elsewhere, so keep the skill's scope narrow.</li>
+</ul>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Alignment always answers the question "aligned to whom?"; InstructGPT named labelers, researchers and customers.</li>
+<li>RLHF learns a reward model from pairwise choices (Bradley-Terry) and optimises with PPO.</li>
+<li>DPO learns from preference pairs directly; IPO, KTO and ORPO address its weak spots.</li>
+<li>Practical costs include memory, forgetting, an alignment tax and data quality.</li>
+<li>The "uncensored models" debate is ultimately about who chooses the values.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#who-did-instructgpt-align-to">Who did InstructGPT align to?</a></li><li><a href="#how-does-learning-from-human-preferences-work">How does learning from human preferences work?</a></li><li><a href="#what-is-dpo-and-why-did-it-catch-on">What is DPO, and why did it catch on?</a></li><li><a href="#what-are-ipo-kto-and-orpo">What are IPO, KTO and ORPO?</a></li><li><a href="#what-makes-alignment-hard-in-practice">What makes alignment hard in practice?</a></li><li><a href="#is-alignment-the-same-as-censorship-the-debate">Is alignment the same as censorship? The debate</a></li><li><a href="#what-this-means-when-you-write-a-skill">What this means when you write a skill</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><a href="/skill-library/resources/inference-time-tricks-and-agents/">← Inference-time tricks and AI agents, explained in plain English</a><a href="/skill-library/resources/evaluating-llms/">How do we evaluate LLMs? The Turing test, emergence and bias benchmarks →</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

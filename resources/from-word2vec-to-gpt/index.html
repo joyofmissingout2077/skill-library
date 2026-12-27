@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From word2vec to GPT: A Short History of Language Models, Deep Learning and the Transformer · Skill Workshop</title>
+<meta name="description" content="From word vectors to GPT-4 in a few steps, and why the Transformer won.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/from-word2vec-to-gpt/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="From word2vec to GPT: A Short History of Language Models, Deep Learning and the Transformer · Skill Workshop">
+<meta property="og:description" content="From word vectors to GPT-4 in a few steps, and why the Transformer won.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/from-word2vec-to-gpt/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#llm-notebook">LLM Notebook</a> / <span>How LLMs work</span></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">LLM Notebook · How LLMs work · 7 min read</p><h1>From word2vec to GPT: A Short History of Language Models, Deep Learning and the Transformer</h1><p class="lede">From word vectors to GPT-4 in a few steps, and why the Transformer won.</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>ChatGPT seemed to arrive out of nowhere in late 2022, but it sits at the end of about a decade of steady ideas. Knowing that short history helps you separate what is genuinely new from what is marketing. It also explains one word you will see everywhere: Transformer.</p>
+<h2 id="what-are-the-key-milestones">What are the key milestones?</h2>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Milestone</th>
+<th>Why it mattered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td><strong>word2vec</strong></td>
+<td>Turned words into lists of numbers that capture meaning.</td>
+</tr>
+<tr>
+<td>~2014</td>
+<td><strong>RNNs</strong> for language (recurrent neural networks)</td>
+<td>Read text one word at a time, carrying a memory forward. RNNs are older, but around this time they became the standard tool for tasks like translation.</td>
+</tr>
+<tr>
+<td>2015</td>
+<td><strong>Attention mechanism</strong></td>
+<td>Let a model look back at the most relevant words instead of relying only on a compressed memory.</td>
+</tr>
+<tr>
+<td>2017</td>
+<td><strong>Transformer</strong></td>
+<td>Built a whole architecture around attention, and processed words in parallel.</td>
+</tr>
+<tr>
+<td>2018</td>
+<td><strong>BERT and GPT</strong></td>
+<td>The first widely known large <em>pre-trained</em> Transformer models.</td>
+</tr>
+<tr>
+<td>2023</td>
+<td><strong>GPT-4</strong></td>
+<td>A much larger, more capable model in the same family.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-did-word2vec-do">What did word2vec do?</h2>
+<p>Computers cannot do maths with the word "cat". word2vec (2013) solved this by turning each word into a <strong>vector</strong>: a list of decimal numbers, such as <code>[0.21, -0.73, 0.05, …]</code>. These are often called <strong>embeddings</strong>.</p>
+<p>The clever part is how the numbers are learned. Words used in similar contexts end up with similar vectors, so they sit close together in a high-dimensional space. "Cat" lands near "dog"; "Paris" lands near "London". Distance between vectors becomes a measure of how related two words are.</p>
+<p>That made embeddings useful for word similarity, text classification (for example, a spam classifier) and translation. Every modern LLM still starts by turning tokens into vectors like these.</p>
+<h2 id="what-is-deep-learning-and-what-is-a-neural-network">What is deep learning, and what is a neural network?</h2>
+<p><strong>Machine learning (ML)</strong> is a way of building programs that learn patterns from data rather than following hand-written rules. <strong>Deep learning</strong> is a type of machine learning that uses <strong>neural networks with many processing layers</strong>. Each layer learns a more abstract representation of the data than the one before.</p>
+<p>Why are all these models called neural networks? Because they share three traits:</p>
+<ol>
+<li><strong>They are built from the same basic blocks.</strong> Linear transformations (multiplying by a matrix of weights), <strong>activation functions</strong> (simple non-linear functions that let the network model curves rather than only straight lines), and a layered structure.</li>
+<li><strong>They are trained end to end.</strong> The whole model is one differentiable calculation. Data flows forward to produce a prediction, the error flows backward, and <strong>gradient descent</strong> nudges every parameter to reduce the error.</li>
+<li><strong>They learn their own features.</strong> Instead of a human deciding which features matter, the feature extractor is itself part of the network and is learned from data.</li>
+</ol>
+<p>A handy summary from my notes:</p>
+<blockquote>
+<p>Deep learning = neural networks + architecture + training method + large-scale data</p>
+</blockquote>
+<h2 id="what-is-the-difference-between-a-shallow-and-a-deep-network">What is the difference between a shallow and a deep network?</h2>
+<p>Here is a <strong>shallow</strong> neural network for sentiment classification:</p>
+<pre><code>Input:   hand-crafted features (e.g. 1,000 numbers)
+         = [bag-of-words vector, TF-IDF scores, sentence length, count of emotion words, ...]
+Hidden:  1 layer, 50 neurons
+Output:  [positive, negative, neutral]
+</code></pre>
+<p>Notice that a person chose the input features: word counts, sentence length and so on. The network only learns how to combine them.</p>
+<p>A <strong>deep</strong> network would take the raw text (as embeddings) and pass it through many layers. Early layers might pick up word-level patterns, later ones phrases, and later still the tone of a whole sentence. Nobody hand-designs those features; the layers learn them.</p>
+<h2 id="how-is-an-rnn-different-from-a-transformer">How is an RNN different from a Transformer?</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>RNN</th>
+<th>Transformer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Processing</strong></td>
+<td>Sequential: one token after another</td>
+<td>Parallel: all tokens at once</td>
+</tr>
+<tr>
+<td><strong>Core mechanism</strong></td>
+<td>A recurrent hidden state passed from step to step</td>
+<td>Self-attention: every token looks at every other token</td>
+</tr>
+<tr>
+<td><strong>Examples</strong></td>
+<td>LSTM, GRU</td>
+<td>BERT, GPT</td>
+</tr>
+</tbody>
+</table>
+<p>An RNN keeps a running memory called the <strong>hidden state</strong>. When it reads the token at position <em>t</em>, it takes two inputs: the current token's embedding, and the hidden state from the previous step, <em>t−1</em>.</p>
+<pre><code>input  = [x_t, h_{t-1}]          # current token + previous memory
+h_t    = tanh(W · input + b)     # update the memory
+output = softmax(V · h_t + c)    # probabilities for the next token
+</code></pre>
+<p>This works, but it has two problems. It is slow, because step <em>t</em> cannot start until step <em>t−1</em> is done. And information from early in a long sentence tends to fade as it is passed along.</p>
+<p>Real products were built this way. Microsoft's chatbot XiaoIce, for example, combined a GRU-based RNN generator, trained on paired human conversations, with a retrieval-based generator that picked suitable replies from a large database of conversations.</p>
+<p>The Transformer's <strong>self-attention</strong> removes the step-by-step chain. Every token can directly "look at" every other token in the sentence and decide how much each one matters. Because nothing waits for a previous step, the whole sentence can be processed in parallel on modern chips. That is what made it practical to train models on vastly more data, which led to BERT, GPT and everything since.</p>
+<h2 id="what-this-means-when-you-write-a-skill">What this means when you write a skill</h2>
+<ul>
+<li><strong>Meaning is closeness, not keywords.</strong> Because models represent words as vectors, "summarise", "sum up" and "give me the gist" land near each other. In a skill description, describe the <em>situations</em> where it should be used in natural language, rather than relying on one exact trigger word.</li>
+<li><strong>Everything in context can matter at once.</strong> Self-attention lets the model relate any part of the prompt to any other. A rule buried in the middle of a long skill file can still affect the output, and so can a contradictory example. Keep instructions consistent from top to bottom.</li>
+</ul>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Modern LLMs grew out of a decade of ideas: word2vec (2013), RNNs, attention (2015), the Transformer (2017), BERT and GPT (2018), GPT-4 (2023).</li>
+<li>word2vec turned words into vectors, so similar meanings sit close together.</li>
+<li>Deep learning means neural networks with many layers that learn their own features from data, trained with gradient descent.</li>
+<li>RNNs read text one step at a time with a hidden state; Transformers use self-attention to read all tokens in parallel, which is why they scaled.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#what-are-the-key-milestones">What are the key milestones?</a></li><li><a href="#what-did-word2vec-do">What did word2vec do?</a></li><li><a href="#what-is-deep-learning-and-what-is-a-neural-network">What is deep learning, and what is a neural network?</a></li><li><a href="#what-is-the-difference-between-a-shallow-and-a-deep-network">What is the difference between a shallow and a deep network?</a></li><li><a href="#how-is-an-rnn-different-from-a-transformer">How is an RNN different from a Transformer?</a></li><li><a href="#what-this-means-when-you-write-a-skill">What this means when you write a skill</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><a href="/skill-library/resources/how-an-llm-predicts-the-next-word/">← How Does an LLM Predict the Next Word? Probability, Temperature and Sampling Explained</a><a href="/skill-library/resources/inside-the-transformer/">Inside the Transformer: Encoder, Decoder and Attention Explained Step by Step →</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

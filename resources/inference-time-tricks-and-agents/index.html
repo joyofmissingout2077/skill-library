@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inference-time tricks and AI agents, explained in plain English · Skill Workshop</title>
+<meta name="description" content="What still changes after training ends, and what turns a model into an agent.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/inference-time-tricks-and-agents/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inference-time tricks and AI agents, explained in plain English · Skill Workshop">
+<meta property="og:description" content="What still changes after training ends, and what turns a model into an agent.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/inference-time-tricks-and-agents/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#llm-notebook">LLM Notebook</a> / <span>Beyond the basics</span></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">LLM Notebook · Beyond the basics · 7 min read</p><h1>Inference-time tricks and AI agents, explained in plain English</h1><p class="lede">What still changes after training ends, and what turns a model into an agent.</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>A lot of what makes an AI tool feel smart happens in the seconds after you press enter. This stage is called <strong>inference</strong>: the moment a trained model is used to produce an answer. Much of the progress you notice as a user, such as models that "think", search the web or book a meeting, comes from what engineers do at inference time, not from a new model.</p>
+<h2 id="what-can-you-change-once-a-model-is-trained">What can you change once a model is trained?</h2>
+<p>The model's weights (the numbers it learned in training) are fixed. What you <em>can</em> change is how you ask, how many times you ask, and what you do with the answer. Grace's notes list the main moves:</p>
+<table>
+<thead>
+<tr>
+<th>Move</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multiple runs (self-consistency)</td>
+<td>Ask the same question several times and keep the most common answer</td>
+</tr>
+<tr>
+<td>Prompt pipelines</td>
+<td>Break a job into a sequence of prompts, each one a step in a workflow</td>
+</tr>
+<tr>
+<td>Advanced prompting</td>
+<td>Tree-of-Thought, Graph-of-Thought and similar ways of exploring several lines of reasoning</td>
+</tr>
+<tr>
+<td>External data (RAG)</td>
+<td>Fetch relevant documents and put them in front of the model before it answers</td>
+</tr>
+<tr>
+<td>Style guides, policies, constitutions</td>
+<td>Give the model written rules to follow</td>
+</tr>
+<tr>
+<td>Long documents</td>
+<td>Split texts that are longer than the model's context window into pieces</td>
+</tr>
+<tr>
+<td>Tools (function calling)</td>
+<td>Let the model ask a program to fetch data or take an action</td>
+</tr>
+<tr>
+<td>Quality checks</td>
+<td>Score the answer and retry or rephrase if it's weak</td>
+</tr>
+<tr>
+<td>Reflection</td>
+<td>Have a second model (or a second pass) critique the first answer</td>
+</tr>
+<tr>
+<td>Multi-agent workflows</td>
+<td>Several model-based or code-based agents passing work between them</td>
+</tr>
+</tbody>
+</table>
+<p>None of these touches the model itself. They are all about the system <em>around</em> the model.</p>
+<h2 id="how-do-chain-of-thought-and-self-consistency-work">How do chain-of-thought and self-consistency work?</h2>
+<p><strong>Chain-of-thought (CoT)</strong> prompting asks the model to show its reasoning step by step before giving an answer. The classic way is to include a few worked examples (called <em>few-shot exemplars</em>) in the prompt, each with its reasoning written out. Because a model predicts one word at a time, writing out the steps gives it more "room" to get to the right answer.</p>
+<p><img alt="A few-shot chain-of-thought exemplar for a maths word problem" src="../../assets/articles/fig-47.png" />
+<em>A few-shot chain-of-thought exemplar for a maths word problem. Source: Wei et al. (2022), <a href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>, Table 20, CC BY 4.0.</em></p>
+<p><img alt="Self-consistency: sample several reasoning paths, then take the most common answer" src="../../assets/articles/fig-49.png" />
+<em>Self-consistency: sample several reasoning paths, then take the most common answer. Source: Wang et al. (2022), <a href="https://arxiv.org/abs/2203.11171">Self-Consistency Improves Chain of Thought Reasoning in Language Models</a>, Figure 1, CC BY 4.0.</em></p>
+<p><strong>Self-consistency</strong> builds on this. Instead of taking one chain of reasoning, you sample several, each a little different, and pick the answer most of them agree on. If you ask a model "The capital of Australia is" five times and four runs say Canberra, you trust Canberra more than any single run.</p>
+<p><strong>Tree-of-Thought</strong> goes further: the model explores several possible next steps and abandons the dead ends.</p>
+<h2 id="what-is-react-and-why-does-it-help-with-made-up-answers">What is ReAct, and why does it help with made-up answers?</h2>
+<p>A model reasoning on its own can confidently build on a wrong fact, and the error carries through every later step. <strong>ReAct</strong> (short for <em>Reasoning + Acting</em>) interleaves thinking with doing. The model writes a thought, takes an action (in the original research, querying a simple Wikipedia API), reads the result, and thinks again.</p>
+<p><img alt="ReAct compared with reasoning-only and acting-only prompting on a question-answering task" src="../../assets/articles/fig-48.png" />
+<em>ReAct compared with reasoning-only and acting-only prompting on a question-answering task. Source: Yao et al. (2022), <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>, Figure 1, CC BY 4.0.</em></p>
+<pre><code>Thought: I need the population of the city in the question.
+Action: search(&quot;Lyon population&quot;)
+Observation: [the search result, with the figure]
+Thought: Now I can compare it with...
+</code></pre>
+<p>Checking facts against an outside source as it goes reduces hallucination (confidently invented content). It also leaves a readable trail, so a human can see <em>why</em> the model answered as it did.</p>
+<h2 id="what-is-function-calling">What is function calling?</h2>
+<p><strong>Function calling</strong> (also called <em>tool use</em>) lets a model ask an outside program to do something. It covers two jobs:</p>
+<ol>
+<li><strong>Fetch data</strong>, for example retrieving documents (this is how RAG, <em>retrieval-augmented generation</em>, is often wired up) or checking today's weather for "The weather today is".</li>
+<li><strong>Take actions</strong>, such as sending an email, running code or updating a spreadsheet.</li>
+</ol>
+<p>The model doesn't run the tool itself. It writes a structured request ("call <code>get_weather</code> with city = Beijing"), your code runs it, and the result goes back to the model. In Anthropic's approach, developers define the tools Claude can call on their side, so Claude can be adapted to a much wider range of tasks. Benchmarks such as the Berkeley Function Calling Leaderboard compare how reliably different models do this.</p>
+<h2 id="does-prompt-wording-change-accuracy">Does prompt wording change accuracy?</h2>
+<p>Somewhat. Research on <strong>EmotionPrompts</strong> tested adding emotional phrases to the end of a prompt, such as <em>"This is very important to my career."</em> The authors reported that some of these phrases improved scores on many of their tasks, and that combining certain phrases scored well. Treat it as an interesting finding rather than a rule: effects vary between models and tasks.</p>
+<p><img alt="The emotional stimuli used in EmotionPrompt, grouped by the psychological theory behind them" src="../../assets/articles/fig-50.png" />
+<em>The emotional stimuli used in EmotionPrompt, grouped by the psychological theory behind them. Source: Li et al. (2023), <a href="https://arxiv.org/abs/2307.11760">Large Language Models Understand and Can be Enhanced by Emotional Stimuli</a>, Figure 2, CC BY 4.0.</em></p>
+<p>A more dependable habit for reducing hallucination is to give the model explicit permission not to know:</p>
+<blockquote>
+<p>Answer as truthfully as possible, and if you're unsure of the answer, say "Sorry, I don't know".</p>
+</blockquote>
+<p>Asking for <strong>concise</strong> answers may help too. One explanation practitioners give is simple: the fewer words a model has to generate, the fewer chances it has to make something up.</p>
+<h2 id="so-what-is-an-agent">So what is an agent?</h2>
+<p>Grace's notes give a clean definition:</p>
+<blockquote>
+<p>An agent is an LLM equipped with <strong>tools</strong>, <strong>memory</strong>, and some <strong>orchestration code</strong> (to call tools, manage memory and run the agentic loop).</p>
+</blockquote>
+<p>The loop looks like this:</p>
+<pre><code>1. Read the goal and what's in memory
+2. Decide: answer now, or use a tool?
+3. If a tool: call it, read the result, save what matters to memory
+4. Go back to step 2 until the goal is met
+</code></pre>
+<p>ReAct is one way to run this loop. A specialised example is <strong>ChemCrow</strong>, which connects a language model to chemistry tools so it can plan and check chemistry tasks rather than guess. Frameworks such as AutoGPT, GPT-Engineer and BabyAGI package this loop so people can automate repetitive tasks or generate whole code projects.</p>
+<h2 id="what-about-many-agents-working-together">What about many agents working together?</h2>
+<p>A <strong>multi-agent system</strong> is a group of agents, each with its own role (a personality or skill set) and its own capabilities (model, tools, objectives), collaborating on one task. One might research, another write, a third check the result. Frameworks for building these include <strong>LangGraph</strong> (with LangGraph Studio for visualising the flow), <strong>CrewAI</strong> and <strong>AutoAgents</strong>.</p>
+<p>The most famous social experiment is Stanford's <strong>Generative Agents</strong>: a small simulated town of 25 agents that users can talk to in natural language. Each agent keeps a <em>memory stream</em>. It retrieves relevant past events, reflects on them to draw higher-level conclusions, and uses those conclusions to plan both its next move and its longer-term behaviour.</p>
+<p>For a social scientist, simulated agents are becoming a laboratory for social behaviour; platforms such as Epitome present themselves as experimental environments for AI and social science. The question to keep in view: whose behaviour, and whose assumptions, are these simulated people built from?</p>
+<h2 id="what-this-means-when-you-write-a-skill">What this means when you write a skill</h2>
+<ul>
+<li><strong>A skill is an inference-time method.</strong> It doesn't retrain Claude. It changes the instructions and steps Claude follows, which is exactly the kind of lever this article describes.</li>
+<li><strong>Write steps, not hopes.</strong> A numbered workflow in <code>SKILL.md</code> works like a prompt pipeline: each step narrows what comes next.</li>
+<li><strong>Give Claude an exit.</strong> Telling it to say "I don't know" or to flag missing information beats asking it to "be accurate".</li>
+<li><strong>Check with a tool, not with trust.</strong> Asking the model to re-read its own answer is weak reflection. A script that validates the output, such as a test or a word-count check, is a harness, and harnesses catch what self-checks miss.</li>
+</ul>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Inference is when a trained model answers; much of today's progress happens here, not in training.</li>
+<li>Chain-of-thought gives the model room to reason; self-consistency votes across several attempts.</li>
+<li>ReAct and function calling ground answers in outside data and let models act, which reduces hallucination.</li>
+<li>An agent is an LLM plus tools, memory and orchestration code running a loop.</li>
+<li>Multi-agent systems split work between roles, and simulations like Generative Agents raise real questions for social science.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#what-can-you-change-once-a-model-is-trained">What can you change once a model is trained?</a></li><li><a href="#how-do-chain-of-thought-and-self-consistency-work">How do chain-of-thought and self-consistency work?</a></li><li><a href="#what-is-react-and-why-does-it-help-with-made-up-answers">What is ReAct, and why does it help with made-up answers?</a></li><li><a href="#what-is-function-calling">What is function calling?</a></li><li><a href="#does-prompt-wording-change-accuracy">Does prompt wording change accuracy?</a></li><li><a href="#so-what-is-an-agent">So what is an agent?</a></li><li><a href="#what-about-many-agents-working-together">What about many agents working together?</a></li><li><a href="#what-this-means-when-you-write-a-skill">What this means when you write a skill</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><a href="/skill-library/resources/how-gpt-is-trained/">← How Is GPT Trained? Pretraining, Fine-Tuning, RLHF and Inference Explained</a><a href="/skill-library/resources/alignment-who-are-we-aligning-to/">AI alignment explained: who are we aligning models to? →</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

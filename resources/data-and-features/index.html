@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features, Labels and Data Quality in Machine Learning · Skill Workshop</title>
+<meta name="description" content="Good models start with good labels. Features, agreement and imbalanced classes.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/data-and-features/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Features, Labels and Data Quality in Machine Learning · Skill Workshop">
+<meta property="og:description" content="Good models start with good labels. Features, agreement and imbalanced classes.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/data-and-features/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#llm-notebook">LLM Notebook</a> / <span>ML Crash Course notes</span></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">LLM Notebook · ML Crash Course notes · 8 min read</p><h1>Features, Labels and Data Quality in Machine Learning</h1><p class="lede">Good models start with good labels. Features, agreement and imbalanced classes.</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>A model can only learn from what it is shown, in the form it is shown. Most of the real work in machine learning is not picking an algorithm. It is deciding how to represent the world as numbers, and deciding what counts as the right answer.</p>
+<p>That second part should feel familiar to anyone trained in the social sciences. This part of my Machine Learning Crash Course notes is about data: features, labels, quality and balance.</p>
+<h2 id="what-is-feature-engineering">What is feature engineering?</h2>
+<p>A <strong>feature</strong> is an input the model uses, such as an email's length or the number of links in it. The <strong>feature vector</strong> is the full list of features for one example.</p>
+<p><strong>Feature engineering</strong> means finding the best way to represent raw dataset values as trainable values in the feature vector. Feature vectors seldom use raw values directly. You usually transform them into something the model can learn from more easily.</p>
+<p>Three common techniques follow.</p>
+<h2 id="why-normalize-features">Why normalize features?</h2>
+<p><strong>Normalization</strong> puts features on a similar scale. Imagine one feature is age (0 to 100) and another is income (0 to 1,000,000). Without scaling, the bigger numbers dominate.</p>
+<p><img alt="Normalization techniques and when to use each" src="../../assets/articles/fig-36.png" />
+<em>Normalization techniques and when to use each. Source: Google, <a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course</a>, CC BY 4.0.</em></p>
+<p>Normalization:</p>
+<ul>
+<li>Helps models <strong>converge faster</strong> during training.</li>
+<li>Helps models <strong>make better predictions</strong>. When features have very different ranges, predictions can be less useful.</li>
+<li>Helps avoid the <strong>"NaN trap"</strong>: when values get very large, calculations can exceed what the computer can represent and turn into NaN ("not a number"), which then spreads through the model.</li>
+<li>Helps the model <strong>learn appropriate weights</strong> for each feature, instead of over-weighting features just because their numbers are big.</li>
+</ul>
+<h2 id="what-is-binning">What is binning?</h2>
+<p><strong>Binning</strong> (also called <strong>bucketing</strong>) groups a numerical range into sub-ranges. Instead of using exact age, you might use buckets: 18–24, 25–34, 35–44 and so on.</p>
+<p>This helps when the relationship is not a straight line. Being 30 versus 31 may not matter, but being in a different life stage might. Social scientists do this all the time with age bands and income brackets.</p>
+<h2 id="what-are-synthetic-features-and-feature-crosses">What are synthetic features and feature crosses?</h2>
+<p>A simple linear model can only draw straight-line relationships. To capture curves and interactions, you can create new features from existing ones.</p>
+<ul>
+<li><strong>Synthetic features</strong> are built from other features (for example, multiplying two features together, or squaring one). Fed into a linear model, they let it represent non-linear relationships.</li>
+<li><strong>Feature crosses</strong> are a kind of synthetic feature made by crossing (taking the Cartesian product of) two or more categorical or bucketed features. Like polynomial transforms, they let linear models handle non-linearity, and they encode <strong>interactions</strong> between features.</li>
+</ul>
+<p>Example: cross "country" with "time of day". A purchase at 3 a.m. may mean something different in one country than another. The cross lets the model learn each combination separately.</p>
+<p><img alt="A synthetic feature (y = x²) lets a linear model separate classes that a straight line cannot" src="../../assets/articles/fig-38.png" />
+<em>A synthetic feature (y = x²) lets a linear model separate classes that a straight line cannot. Source: Google, <a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course</a>, CC BY 4.0.</em></p>
+<h2 id="what-makes-a-good-label">What makes a good label?</h2>
+<p>The <strong>label</strong> is the answer the model learns to predict.</p>
+<ul>
+<li>A <strong>direct label</strong> is identical to the prediction you want. If you want to predict whether someone will subscribe, "did they subscribe?" is direct.</li>
+<li>A <strong>proxy label</strong> stands in for what you can't measure directly. If you want to predict whether a reader <em>enjoyed</em> an article, you might use "did they share it?". Proxy labels are always a compromise: an imperfect approximation of the direct label.</li>
+</ul>
+<p>Social scientists know this as the gap between a concept and its operationalization. A proxy builds your assumptions into the model.</p>
+<h3 id="human-labels-vs-machine-labels">Human labels vs machine labels</h3>
+<ul>
+<li><strong>Human labels</strong> (from human raters) are often called <strong>golden</strong> labels: the best available standard.</li>
+<li><strong>Machine labels</strong> (produced by another model) are often called <strong>silver</strong> labels: cheaper and faster, but less trustworthy.</li>
+</ul>
+<h3 id="when-humans-disagree-inter-rater-agreement">When humans disagree: inter-rater agreement</h3>
+<p>Even golden labels are not perfect, because people disagree. ML borrows the same tools that social scientists use to check coding reliability:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Typically used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cohen's kappa</strong> (and variants)</td>
+<td>Agreement between two raters on categories, correcting for chance</td>
+</tr>
+<tr>
+<td><strong>Intra-class correlation (ICC)</strong></td>
+<td>Agreement on continuous ratings or scores</td>
+</tr>
+<tr>
+<td><strong>Krippendorff's alpha</strong></td>
+<td>Flexible: many raters, different data types, missing ratings</td>
+</tr>
+</tbody>
+</table>
+<p>If you have ever coded interview transcripts with a colleague and calculated kappa, you already know how ML teams check their labels.</p>
+<h2 id="what-undermines-data-quality">What undermines data quality?</h2>
+<p>Common problems to look for:</p>
+<p><img alt="Common problems that undermine data quality, with examples" src="../../assets/articles/fig-37.png" />
+<em>Common problems that undermine data quality, with examples. Source: Google, <a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course</a>, CC BY 4.0.</em></p>
+<ul>
+<li><strong>Omitted values</strong>: missing entries.</li>
+<li><strong>Duplicate examples</strong>: the same case appearing more than once.</li>
+<li><strong>Bad feature values</strong>: typos, wrong units, impossible numbers.</li>
+<li><strong>Bad labels</strong>: wrong answers in the training data.</li>
+<li><strong>Bad sections of data</strong>: a whole chunk that is corrupt or unrepresentative.</li>
+</ul>
+<h2 id="what-do-you-do-with-imbalanced-classes">What do you do with imbalanced classes?</h2>
+<p>In a <strong>class-imbalanced</strong> dataset, one class is much more common than the other: the <strong>majority class</strong> and the <strong>minority class</strong>. Think of fraud: almost all transactions are legitimate.</p>
+<p>If the minority class is rare, many training batches contain almost no examples of it, and the model never learns it properly. A two-step fix:</p>
+<pre><code>1. Downsample: train on fewer majority-class examples
+   → each batch now contains enough minority examples
+2. Upweight: give each remaining majority example more weight,
+   by the same factor you downsampled
+   → corrects the bias you just introduced
+</code></pre>
+<p>Why step 2? Downsampling shows the model an artificial world where the classes are more balanced than in reality, which creates prediction bias. Upweighting by the same factor (downsample by 10, upweight by 10) restores the real-world proportions in the loss.</p>
+<h2 id="what-this-means-when-you-write-a-skill">What this means when you write a skill</h2>
+<p>When you test a skill, your expected outputs are your labels. Write them down before you test, and if possible ask a colleague to judge a few outputs independently. If the two of you disagree often, the problem may be your criteria, not the skill. And make sure your test cases include the rare, awkward inputs, not only the common easy ones.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><strong>Feature engineering</strong> turns raw data into inputs a model can learn from: normalization, binning and feature crosses are core tools.</li>
+<li><strong>Direct labels</strong> match what you want to predict; <strong>proxy labels</strong> are always a compromise.</li>
+<li>Human (<strong>golden</strong>) labels beat machine (<strong>silver</strong>) labels, but humans disagree too, so measure <strong>inter-rater agreement</strong> (Cohen's kappa, ICC, Krippendorff's alpha).</li>
+<li>Watch for missing values, duplicates, bad values, bad labels and bad sections of data.</li>
+<li>For <strong>class imbalance</strong>, downsample the majority class, then upweight it by the same factor.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#what-is-feature-engineering">What is feature engineering?</a></li><li><a href="#why-normalize-features">Why normalize features?</a></li><li><a href="#what-is-binning">What is binning?</a></li><li><a href="#what-are-synthetic-features-and-feature-crosses">What are synthetic features and feature crosses?</a></li><li><a href="#what-makes-a-good-label">What makes a good label?</a></li><li><a href="#what-undermines-data-quality">What undermines data quality?</a></li><li><a href="#what-do-you-do-with-imbalanced-classes">What do you do with imbalanced classes?</a></li><li><a href="#what-this-means-when-you-write-a-skill">What this means when you write a skill</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><a href="/skill-library/resources/logistic-regression-and-classification-metrics/">← Logistic Regression, Precision, Recall and AUC: A Plain-English Guide</a><a href="/skill-library/resources/overfitting-and-regularization/">Overfitting, Generalization and Regularization, Explained →</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harness: don&#x27;t ask the model to check what code can check · Skill Workshop</title>
+<meta name="description" content="Let code check what code can check, and save the model&#x27;s judgement for the rest.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/harness-dont-ask-the-model/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harness: don&#x27;t ask the model to check what code can check · Skill Workshop">
+<meta property="og:description" content="Let code check what code can check, and save the model&#x27;s judgement for the rest.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/harness-dont-ask-the-model/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#how-skills-work">How skills work</a></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">How skills work · 6 min read</p><h1>Harness: don&#x27;t ask the model to check what code can check</h1><p class="lede">Let code check what code can check, and save the model&#x27;s judgement for the rest.</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>Asking a model "did you do this correctly?" is a bit like asking a student to mark their own exam. Sometimes it works. But if there's an answer key, why not use it?</p>
+<p>That's the idea behind a <strong>harness</strong>: the code around an AI agent that checks and constrains what it does. This article explains the two kinds of harness and how to use the same thinking when you design a skill.</p>
+<h2 id="what-is-a-harness">What is a harness?</h2>
+<p>The rule is simple:</p>
+<blockquote>
+<p><strong>If something can be checked by a deterministic program, don't rely on the model's own judgement.</strong></p>
+</blockquote>
+<p>A <strong>deterministic</strong> program gives the same answer every time for the same input. A test either passes or fails. A file either exists or doesn't. A model, by contrast, predicts text based on probabilities. It's very good at judgement calls, but it can be confidently wrong, and it can't always notice its own mistakes.</p>
+<p>A harness hands the checkable parts to code, so the model can spend its effort on the parts that genuinely need judgement.</p>
+<p>There are two kinds.</p>
+<h2 id="before-the-fact-constraints">Before the fact: constraints</h2>
+<p>A constraint stops a mistake before it happens, by limiting what the model <em>can</em> do.</p>
+<p>Claude Code has a good example. Its Edit and Write tools refuse to change a file that the model hasn't read first. If the model tries to edit a file blind, the tool returns an error. This isn't a polite request in the instructions ("please read files before editing them"). It's enforced in code, so it holds every time, however long and complicated the session gets.</p>
+<pre><code>Model: edit report.md
+Tool:  Error. You haven't read report.md yet. Read it first.
+Model: read report.md   → now it sees the real contents
+Model: edit report.md   → allowed
+</code></pre>
+<p>A sociologist would recognise this as the difference between a norm and a rule built into the environment. A sign saying "please don't walk on the grass" relies on people choosing to comply. A fence doesn't.</p>
+<h2 id="after-the-fact-feedback">After the fact: feedback</h2>
+<p>Feedback lets the model act, then checks the result and shows it what went wrong.</p>
+<p>The classic example is code. The agent writes some code, the harness automatically runs the tests, and if they fail, the error messages are put back into the context. The model reads them and fixes its own work. Now it's correcting against real evidence rather than its own impression.</p>
+<p>In Claude Code, <strong>hooks</strong> make this possible. A hook is a script you set up to run automatically at a particular moment in the agent's work, for example before or after it uses a tool, or when it's about to finish. A hook that fires when the agent wants to stop can force a verification step: run the tests, check the output, and send back any failures before the task is marked done.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Constraint (before)</th>
+<th>Feedback (after)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When it acts</td>
+<td>Before an action happens</td>
+<td>After an action, on the result</td>
+</tr>
+<tr>
+<td>What it does</td>
+<td>Blocks actions that break a rule</td>
+<td>Checks the result and returns errors to the model</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Can't edit a file you haven't read</td>
+<td>Run the tests; send failures back</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Mistakes that are costly or hard to undo</td>
+<td>Mistakes that are easy to detect and fix</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-do-you-design-a-skill-with-checkable-steps">How do you design a skill with checkable steps?</h2>
+<p>You don't need to be an engineer to think this way. When you write a skill, go through each step and ask: <strong>how would anyone know this step was done correctly?</strong></p>
+<p>There are three possible answers.</p>
+<ol>
+<li><strong>Code can check it.</strong> "The output file exists", "the table has exactly five columns", "every source has a URL". Make this an explicit check, ideally with a script.</li>
+<li><strong>A clear condition can check it.</strong> "Done when every feature is written as one concrete capability." Claude can check this reliably because the condition is specific.</li>
+<li><strong>Only judgement can check it.</strong> "The tone is warm but professional." Leave this to Claude, but give an example of what good looks like.</li>
+</ol>
+<p>The more steps you can move from (3) to (2), and from (2) to (1), the more reliable your skill becomes.</p>
+<h2 id="when-should-a-skill-include-a-script">When should a skill include a script?</h2>
+<p>Add a script to the skill's <code>scripts/</code> folder when a step is:</p>
+<ul>
+<li><strong>Mechanical and repeatable</strong>, like converting a PDF to images, counting words, or extracting form fields.</li>
+<li><strong>Easy to get subtly wrong by eye</strong>, like checking that every citation in a list appears in the text.</li>
+<li><strong>A check that should never be skipped</strong>, like validating a file's format before handing it over.</li>
+</ul>
+<p>Then make the step say exactly when to run it and what to do with the result:</p>
+<pre><code class="language-markdown">4. **Check the references.** Run `scripts/check_refs.py draft.md`.
+   If it reports any missing references, fix them and run it again.
+   Done when the script reports no errors.
+</code></pre>
+<p>Notice the shape: the script is the answer key, and its output goes back into Claude's context as feedback. That's a small harness inside your skill.</p>
+<p>Don't overdo it. If a step is genuinely a matter of judgement, a script can't help, and a forced numerical check can make the output worse.</p>
+<h2 id="what-this-means-when-you-write-a-skill">What this means when you write a skill</h2>
+<ul>
+<li><strong>Turn "be careful" into a check.</strong> "Make sure the numbers are right" is a hope. "Every number must appear in the source file; run the checker" is a harness.</li>
+<li><strong>Give every step a "done when".</strong> A specific finishing condition is a check Claude can actually apply.</li>
+<li><strong>Put mechanical work in scripts.</strong> Code does repetitive, exact work more reliably than a model improvising it.</li>
+<li><strong>Ask Claude to judge only what needs judgement.</strong> That's where its strengths are.</li>
+</ul>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A harness is the code around an agent that constrains and checks it, so the model doesn't have to mark its own work.</li>
+<li>Constraints act before the fact (you can't edit a file you haven't read); feedback acts after (failed tests go back into the context).</li>
+<li>In Claude Code, hooks can trigger checks automatically, for example when the agent is about to stop.</li>
+<li>When designing a skill, make steps checkable, and add a script when a check is mechanical or must never be skipped.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#what-is-a-harness">What is a harness?</a></li><li><a href="#before-the-fact-constraints">Before the fact: constraints</a></li><li><a href="#after-the-fact-feedback">After the fact: feedback</a></li><li><a href="#how-do-you-design-a-skill-with-checkable-steps">How do you design a skill with checkable steps?</a></li><li><a href="#when-should-a-skill-include-a-script">When should a skill include a script?</a></li><li><a href="#what-this-means-when-you-write-a-skill">What this means when you write a skill</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><a href="/skill-library/resources/skills-tools-mcp-rag-memory/">← Skills, tools, MCP, RAG and memory: what&#x27;s the difference?</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

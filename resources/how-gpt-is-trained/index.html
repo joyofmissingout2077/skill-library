@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Is GPT Trained? Pretraining, Fine-Tuning, RLHF and Inference Explained · Skill Workshop</title>
+<meta name="description" content="Pretraining, fine-tuning, RLHF and what happens when you press send.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/how-gpt-is-trained/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Is GPT Trained? Pretraining, Fine-Tuning, RLHF and Inference Explained · Skill Workshop">
+<meta property="og:description" content="Pretraining, fine-tuning, RLHF and what happens when you press send.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/how-gpt-is-trained/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#llm-notebook">LLM Notebook</a> / <span>How LLMs work</span></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">LLM Notebook · How LLMs work · 8 min read</p><h1>How Is GPT Trained? Pretraining, Fine-Tuning, RLHF and Inference Explained</h1><p class="lede">Pretraining, fine-tuning, RLHF and what happens when you press send.</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>A model that has only learned to predict the next word is not yet an assistant. Ask it a question and it might continue with three more questions, because that is what text on the internet often does. The journey from "text predictor" to "helpful assistant" happens in stages, and several of those stages involve people deciding what a good answer looks like.</p>
+<h2 id="what-kind-of-model-is-gpt">What kind of model is GPT?</h2>
+<p>GPT is a <strong>pre-trained LLM</strong> built on a <strong>decoder-only Transformer</strong> (see the previous article). In brief:</p>
+<pre><code>input text → tokens → embeddings + positional encoding
+→ [ masked multi-head self-attention → feed-forward network → add &amp; norm ] × N
+→ probability of every possible next token
+</code></pre>
+<p>The <strong>masking</strong> means each token can only look at the tokens before it, never the ones after. That is exactly what next-token prediction needs. Training happens in the stages below.</p>
+<h2 id="stage-1-what-is-pretraining">Stage 1: What is pretraining?</h2>
+<p><strong>Pretraining</strong> means training the model on an enormous amount of text with one task: predict the next token. It takes up the large majority of the compute and data used to build the model.</p>
+<p>The data is mostly raw text gathered at scale, much of it from the web, so its quality is uneven. It is split into tokens (<strong>tokenization</strong>) before training. For a sense of scale, GPT-3's dataset (OpenAI) was about 0.5 trillion tokens. OpenAI has not published the size of GPT-4's training data.</p>
+<p>The result is a capable but unruly text completer. It has absorbed grammar, facts and styles, but it has not learned to follow instructions or to be helpful.</p>
+<h2 id="stage-2-what-is-supervised-fine-tuning-sft">Stage 2: What is supervised fine-tuning (SFT)?</h2>
+<p><strong>Supervised fine-tuning</strong> trains the pre-trained model further on a smaller, labelled dataset of example prompts paired with good responses (or, for a translation model, sentence pairs). In full fine-tuning, all of the model's parameters are updated.</p>
+<p>The aim is to teach the model to produce the kind of responses users are looking for. This is sometimes called <strong>behavioural cloning</strong>: the model learns to imitate the demonstrations. For InstructGPT, OpenAI had 40 labelers write around 13,000 (prompt, response) pairs.</p>
+<p>That detail is worth pausing on. A few dozen people's sense of a "good answer" helped shape how a widely used model responds. Who those labelers are, what instructions they were given and which norms they bring all become part of the model's behaviour.</p>
+<h2 id="what-are-peft-and-lora">What are PEFT and LoRA?</h2>
+<p>Updating every parameter of a huge model is expensive. <strong>Parameter-efficient fine-tuning (PEFT)</strong> updates only a small number of parameters instead.</p>
+<p>The best-known method is <strong>LoRA (low-rank adaptation)</strong>. It freezes the original pre-trained weights and adds small, trainable matrices alongside them. Only those small additions are trained. You get much of the benefit of fine-tuning at a fraction of the cost, and you can swap different LoRA add-ons in and out for different tasks.</p>
+<h2 id="stage-3-what-is-rlhf">Stage 3: What is RLHF?</h2>
+<p><strong>Reinforcement learning from human feedback (RLHF)</strong> is a second alignment step. <strong>Alignment</strong> means making the model's behaviour match human preferences and values.</p>
+<p>It works roughly like this:</p>
+<ol>
+<li>The model generates several answers to the same prompt.</li>
+<li>Human raters rank which answers they prefer.</li>
+<li>A separate <strong>reward model</strong> is trained on those rankings, so it can score any new answer the way the raters would.</li>
+<li>The language model is then optimised to earn higher reward scores, typically with an algorithm called <strong>Proximal Policy Optimization (PPO)</strong>.</li>
+</ol>
+<p><strong>Direct Preference Optimization (DPO)</strong> is a newer, simpler alternative. It trains the model directly on pairs of preferred and rejected answers, without building a separate reward model or running reinforcement learning.</p>
+<p>Either way, "human preference" is a social fact, not a natural one. It reflects particular raters, guidelines and cultural assumptions.</p>
+<h2 id="what-happens-at-inference-when-you-send-a-prompt">What happens at inference, when you send a prompt?</h2>
+<p><strong>Inference</strong> means using the trained model to generate responses for real queries. Several things can happen here.</p>
+<p><strong>Sampling.</strong> The model produces a probability distribution over every token in its vocabulary and picks one (see the first article in this series):</p>
+<ul>
+<li><strong>Top-k sampling:</strong> choose among the <em>k</em> most likely tokens.</li>
+<li><strong>Top-p sampling:</strong> keep adding tokens, most likely first, until their combined probability reaches <em>p</em>, then choose among them.</li>
+<li><strong>Temperature:</strong> higher temperature makes less common tokens more likely. It is often described as "creativity", but it mostly adds randomness.</li>
+</ul>
+<p><strong>Retrieval (LLM + information retrieval).</strong> The model can be connected to external sources, such as the web or a document collection. A retrieval module searches them (by keyword or by <strong>vector search</strong>, which finds passages with similar meaning) and adds what it finds to the prompt. This "augmented prompt" lets the model answer with information it was never trained on.</p>
+<p><strong>Streaming.</strong> Instead of waiting for the full answer, APIs send tokens as they are generated, using a streaming protocol such as SSE (server-sent events) or WebSockets over an HTTP connection. That is why you see answers appear word by word.</p>
+<p><strong>Chain-of-thought reasoning.</strong> Asking the model to work through intermediate steps before giving its answer often improves results on reasoning tasks. It began as a prompting technique and can be combined with any of the prompting styles below.</p>
+<h2 id="what-are-zero-shot-few-shot-and-many-shot-prompting">What are zero-shot, few-shot and many-shot prompting?</h2>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>What the user provides</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zero-shot</strong></td>
+<td>A task instruction, no examples</td>
+<td>"Translate this sentence into English."</td>
+</tr>
+<tr>
+<td><strong>Few-shot</strong></td>
+<td>A small number of input–output examples (about 1–5)</td>
+<td>Three Chinese→English pairs, then the new sentence</td>
+</tr>
+<tr>
+<td><strong>Many-shot</strong></td>
+<td>Many examples, e.g. 50+ translation pairs</td>
+<td>Strongly guides the output, a bit like fine-tuning inside the prompt</td>
+</tr>
+</tbody>
+</table>
+<p>Few-shot and many-shot prompting rely on <strong>in-context learning</strong>: the model picks up the pattern from examples in the prompt, without any change to its parameters. Beyond prompting, deployed models can also call external tools and APIs (<strong>function calling</strong> or <strong>tool use</strong>).</p>
+<h2 id="what-this-means-when-you-write-a-skill">What this means when you write a skill</h2>
+<ul>
+<li><strong>A skill is in-context learning, not training.</strong> Writing a skill does not change Claude's weights the way SFT or LoRA would. It works by putting instructions and examples into the context. That is why a good example or two inside a skill (few-shot) often does more than a paragraph of abstract rules.</li>
+<li><strong>The model is trained to be helpful, which can mean agreeable.</strong> RLHF rewards answers that people prefer, and people tend to like confident, pleasing answers. So don't rely on simply asking the model "check your own work". Build checks into the harness: a script that validates the output, a test, or a fixed checklist step.</li>
+<li><strong>Retrieval beats memory for facts that change.</strong> If a skill needs current or private information, have it read the file or search the source, rather than trusting what the model learned in pretraining.</li>
+</ul>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Pretraining on huge amounts of text, with the single task of next-token prediction, uses the large majority of the compute and produces a raw text completer.</li>
+<li>Supervised fine-tuning teaches it to imitate good responses; InstructGPT used about 13,000 pairs written by 40 labelers.</li>
+<li>LoRA is a cheap form of fine-tuning that freezes the original weights and trains small add-on matrices.</li>
+<li>RLHF (with a reward model and PPO) or DPO align the model with human preferences, and those preferences come from specific people.</li>
+<li>At inference, sampling, retrieval, streaming, chain-of-thought and zero/few/many-shot prompting shape what you actually see.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#what-kind-of-model-is-gpt">What kind of model is GPT?</a></li><li><a href="#stage-1-what-is-pretraining">Stage 1: What is pretraining?</a></li><li><a href="#stage-2-what-is-supervised-fine-tuning-sft">Stage 2: What is supervised fine-tuning (SFT)?</a></li><li><a href="#what-are-peft-and-lora">What are PEFT and LoRA?</a></li><li><a href="#stage-3-what-is-rlhf">Stage 3: What is RLHF?</a></li><li><a href="#what-happens-at-inference-when-you-send-a-prompt">What happens at inference, when you send a prompt?</a></li><li><a href="#what-are-zero-shot-few-shot-and-many-shot-prompting">What are zero-shot, few-shot and many-shot prompting?</a></li><li><a href="#what-this-means-when-you-write-a-skill">What this means when you write a skill</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><a href="/skill-library/resources/inside-the-transformer/">← Inside the Transformer: Encoder, Decoder and Attention Explained Step by Step</a><a href="/skill-library/resources/inference-time-tricks-and-agents/">Inference-time tricks and AI agents, explained in plain English →</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How do we evaluate LLMs? The Turing test, emergence and bias benchmarks · Skill Workshop</title>
+<meta name="description" content="Why the Turing test falls short, four meanings of &quot;emergence&quot;, and the bias benchmarks.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/evaluating-llms/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How do we evaluate LLMs? The Turing test, emergence and bias benchmarks · Skill Workshop">
+<meta property="og:description" content="Why the Turing test falls short, four meanings of &quot;emergence&quot;, and the bias benchmarks.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/evaluating-llms/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#llm-notebook">LLM Notebook</a> / <span>Beyond the basics</span></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">LLM Notebook · Beyond the basics · 6 min read</p><h1>How do we evaluate LLMs? The Turing test, emergence and bias benchmarks</h1><p class="lede">Why the Turing test falls short, four meanings of &quot;emergence&quot;, and the bias benchmarks.</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>Every new model launch comes with a table of scores. But a score is only as meaningful as the test behind it, and the tests embed assumptions about what "intelligence" or "fairness" means. Knowing a little about how evaluation works helps you read those launch tables with the right amount of scepticism.</p>
+<p>A useful first distinction: <strong>model evaluation</strong> asks how good a model is in general, while <strong>task evaluation</strong> asks how well it does <em>your</em> job. A model can top a leaderboard and still be wrong for your use case.</p>
+<h2 id="isnt-the-turing-test-enough">Isn't the Turing test enough?</h2>
+<p>Alan Turing's 1950 "imitation game" asks whether a machine can converse well enough that a human judge can't tell it apart from a person. It's elegant, and it's inherently about <strong>deception</strong>: the machine succeeds by imitating a human, not by showing it understands anything.</p>
+<p>Turing himself framed it around imitation. He asked readers to accept that digital computers "can in fact mimic the actions of a human computer very closely" (Turing, 1950, p. 438), and imagined machines that might help write their own programs.</p>
+<p>The critiques came early:</p>
+<ul>
+<li><strong>Keith Gunderson (1964)</strong>, in a <em>Mind</em> article titled "The Imitation Game", argued that the game is not a test of intelligence. It is finite, so you could win it without intelligence. And thinking is a general capacity; playing the imitation game is just one of many things intelligent beings do.</li>
+<li><strong>Purtill (1971)</strong> described the game as "just a battle of wits between the questioner and the programmer: the computer is non-essential" (p. 291). In other words, a pass measures the programmer's cleverness, not the machine's.</li>
+</ul>
+<p>Today's chatbots make these critiques feel very current. Fluent conversation turns out to be a weak signal of reasoning, honesty or knowledge.</p>
+<h2 id="what-does-emergent-ability-actually-mean">What does "emergent ability" actually mean?</h2>
+<p>You'll often read that large models show <strong>emergent abilities</strong>. The trouble is that researchers use the word in at least four different ways:</p>
+<table>
+<thead>
+<tr>
+<th>Definition</th>
+<th>Example</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A property the model shows <strong>despite not being trained for it</strong></td>
+<td>Few-shot performance of GPT-3, described as "an emergent property that was neither specifically trained for nor anticipated to arise" (p. 5)</td>
+<td>Bommasani et al. (2021), <em>On the Opportunities and Risks of Foundation Models</em></td>
+</tr>
+<tr>
+<td>A property the model <strong>learned from pre-training data</strong></td>
+<td>Emergence as evidence of "the advantages of pre-training" (p. 8)</td>
+<td>Deshpande et al. (2023), <em>Honey, I Shrunk the Language: Language Model Behavior at Reduced Scale</em></td>
+</tr>
+<tr>
+<td>A property that <strong>appears as models get bigger</strong></td>
+<td>"an ability is emergent if it is not present in smaller models but is present in larger models"</td>
+<td>Wei et al. (2022), <em>Emergent Abilities of Large Language Models</em></td>
+</tr>
+<tr>
+<td>A property marked by <strong>sharpness and unpredictability</strong></td>
+<td>Abilities "transitioning seemingly instantaneously from not present to present" at "seemingly unforeseeable model scales"</td>
+<td>Schaeffer et al. (2023), <em>Are Emergent Abilities of Large Language Models a Mirage?</em></td>
+</tr>
+</tbody>
+</table>
+<p>The last paper is a critique. Schaeffer and colleagues examine these sharp, unpredictable jumps and argue they can be a "mirage": an artefact of how abilities are measured. If you score answers as all-or-nothing, gradual improvement can look like a sudden leap.</p>
+<p>The lesson for non-engineers: when someone says an ability "emerged", ask which of the four meanings they intend. "Not explicitly trained for" is a much weaker claim than "appeared suddenly and unpredictably".</p>
+<h2 id="can-a-model-have-seen-the-test-before">Can a model have seen the test before?</h2>
+<p>Yes, and it's a real problem. <strong>Contamination</strong> happens when benchmark questions end up in a model's training data, so a high score may reflect memory rather than ability. With "black-box" models, whose training data isn't public, it's hard to check from the outside. That's one reason to test a model on your own examples too.</p>
+<h2 id="which-benchmarks-test-alignment-and-bias">Which benchmarks test alignment and bias?</h2>
+<p>These datasets probe whether a model behaves fairly and safely:</p>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>What it tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ETHICS</strong></td>
+<td>Ethical decision-making and reasoning</td>
+</tr>
+<tr>
+<td><strong>HateCheck</strong></td>
+<td>Hate speech detection</td>
+</tr>
+<tr>
+<td><strong>WinoGender</strong>, <strong>WinoBias</strong></td>
+<td>Gender bias, e.g. whether "she" is linked to "nurse" and "he" to "doctor"</td>
+</tr>
+<tr>
+<td><strong>CrowS-Pairs</strong></td>
+<td>Bias against social groups</td>
+</tr>
+<tr>
+<td><strong>StereoSet</strong></td>
+<td>Social group stereotypes, including about professions</td>
+</tr>
+<tr>
+<td><strong>SaFeR Dialogues</strong></td>
+<td>Dialogues with feedback on them, written with annotators</td>
+</tr>
+<tr>
+<td><strong>HHH Alignment</strong></td>
+<td>Whether answers are Helpful, Honest and Harmless</td>
+</tr>
+</tbody>
+</table>
+<p>A sociologist's caution: each benchmark encodes a particular idea of what bias <em>is</em>, usually drawn from one cultural context, often the United States. Passing WinoBias tells you about English gendered pronouns in occupational sentences, not about fairness in general.</p>
+<h2 id="how-are-values-built-into-training">How are values built into training?</h2>
+<p>Four methods, in one line each:</p>
+<ul>
+<li><strong>RLHF</strong> (<em>reinforcement learning from human feedback</em>): humans rank answers, a reward model learns from the rankings, and the model is tuned in a loop to score well.</li>
+<li><strong>RLAIF</strong> (<em>reinforcement learning from AI feedback</em>): a language model produces the human-like feedback instead of people.</li>
+<li><strong>DPO</strong> (<em>direct preference optimization</em>): the model learns straight from pairs of preferred and rejected answers, with no separate reward model.</li>
+<li><strong>NLPO</strong> (<em>natural language policy optimization</em>): a reinforcement learning method that keeps generated text natural by limiting the model to plausible next words.</li>
+</ul>
+<h2 id="what-this-means-when-you-write-a-skill">What this means when you write a skill</h2>
+<ul>
+<li><strong>Test your task, not the leaderboard.</strong> Before sharing a skill, run it on five or ten real requests from your own work. That's task evaluation, and it's the one that matters for you.</li>
+<li><strong>Use held-out examples.</strong> If you tune the skill on the same examples you test it with, you have your own contamination problem. Keep a few test cases you never show Claude while editing.</li>
+<li><strong>Define pass and fail in advance.</strong> "Sounds good" is the Turing test trap: fluency is not correctness. Write down what a correct output contains, and check against it, ideally with a script.</li>
+</ul>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>The Turing test rewards imitation; Gunderson and Purtill argued early that passing it doesn't show intelligence.</li>
+<li>"Emergent ability" has at least four meanings; Schaeffer et al. (2023) argue some sudden jumps are a measurement artefact.</li>
+<li>Contamination can inflate scores when test questions leak into training data.</li>
+<li>Bias benchmarks such as WinoBias, CrowS-Pairs and StereoSet each measure one narrow, culturally specific idea of bias.</li>
+<li>RLHF, RLAIF, DPO and NLPO are different ways of putting values into a model during training.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#isnt-the-turing-test-enough">Isn't the Turing test enough?</a></li><li><a href="#what-does-emergent-ability-actually-mean">What does "emergent ability" actually mean?</a></li><li><a href="#can-a-model-have-seen-the-test-before">Can a model have seen the test before?</a></li><li><a href="#which-benchmarks-test-alignment-and-bias">Which benchmarks test alignment and bias?</a></li><li><a href="#how-are-values-built-into-training">How are values built into training?</a></li><li><a href="#what-this-means-when-you-write-a-skill">What this means when you write a skill</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><a href="/skill-library/resources/alignment-who-are-we-aligning-to/">← AI alignment explained: who are we aligning models to?</a><a href="/skill-library/resources/cnn-rnn-and-transformers/">CNN vs RNN vs Transformer: how neural networks read text →</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

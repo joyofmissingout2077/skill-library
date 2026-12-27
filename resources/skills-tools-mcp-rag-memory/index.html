@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills, tools, MCP, RAG and memory: what&#x27;s the difference? · Skill Workshop</title>
+<meta name="description" content="One question tells them apart: what text does each put into the model, and when?">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/skills-tools-mcp-rag-memory/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Skills, tools, MCP, RAG and memory: what&#x27;s the difference? · Skill Workshop">
+<meta property="og:description" content="One question tells them apart: what text does each put into the model, and when?">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/skills-tools-mcp-rag-memory/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#how-skills-work">How skills work</a></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">How skills work · 7 min read</p><h1>Skills, tools, MCP, RAG and memory: what&#x27;s the difference?</h1><p class="lede">One question tells them apart: what text does each put into the model, and when?</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>Skills, tools, MCP, RAG, memory: the AI world keeps adding new names, and they're often described as if each were a different kind of magic. They aren't. Almost all of them are ways of getting the right text into the model's context at the right time.</p>
+<p>Once you see that, choosing between them gets much easier. This article takes each in turn and ends with a side-by-side comparison.</p>
+<h2 id="the-one-idea-underneath-all-of-them">The one idea underneath all of them</h2>
+<p>A language model only knows what's in its <strong>context</strong>: the text it can see when it writes its next word. It can't browse your files, remember yesterday, or look anything up unless something puts that information into the context for it.</p>
+<p>So for each technique below, ask two questions: <strong>what does it load into the context, and when?</strong></p>
+<h2 id="function-calling-letting-the-model-act">Function calling: letting the model "act"</h2>
+<p>On its own, a model can only produce text. <strong>Function calling</strong> (also called <em>tool use</em>) lets it ask for something to be done.</p>
+<p>The developer describes a tool to the model, for example a weather lookup:</p>
+<pre><code>name: get_weather
+description: Get the current weather for a city
+input: city (text)
+</code></pre>
+<p>When a user asks "Do I need an umbrella in London?", the model doesn't guess. It writes out a structured request, roughly <code>get_weather(city="London")</code>. The surrounding program runs the real weather lookup and puts the result back into the context. The model then reads it and answers.</p>
+<p>The model never runs anything itself. It writes a request; code carries it out; the result comes back as text.</p>
+<h2 id="mcp-a-standard-plug-for-tools">MCP: a standard plug for tools</h2>
+<p>Here's the snag. The same weather tool has to be described one way for OpenAI's API and a different way for Anthropic's. Every tool, connected to every app, needed its own custom wiring.</p>
+<p><strong>MCP</strong> (the <em>Model Context Protocol</em>) is an open standard, introduced by Anthropic, for describing and connecting tools. A service like a calendar, a database or a design tool can offer an "MCP server" once, and any app that speaks MCP can plug into it. A useful comparison is a universal power socket: the appliance and the wall no longer need to be made for each other.</p>
+<p>MCP doesn't make the model smarter. It makes tools easier to connect, so more of them can reach the context.</p>
+<h2 id="rag-looking-things-up-before-answering">RAG: looking things up before answering</h2>
+<p><strong>RAG</strong> stands for <em>Retrieval-Augmented Generation</em>. The idea is in the name: <strong>retrieve</strong> relevant passages from a collection of documents, put them into the context, then <strong>generate</strong> an answer based on them.</p>
+<p>Why not just search for matching words? Because exact string matching misses meaning. Suppose a user asks "How do I upgrade?", and the help document is titled "Buying Pro". The two share no words at all, so a plain text search finds nothing.</p>
+<p>This is where <strong>embeddings</strong> come in. An <strong>embedding model</strong> turns a piece of text into a list of numbers (a <em>vector</em>) that represents its meaning. The useful property: texts with similar meanings produce vectors that sit close together.</p>
+<p>A typical RAG setup works like this:</p>
+<ol>
+<li><strong>In advance:</strong> split your documents into passages, turn each into a vector, and store them in a database.</li>
+<li><strong>When someone asks a question:</strong> turn the question into a vector too.</li>
+<li><strong>Search:</strong> find the stored vectors closest to the question's vector. Those are the most relevant passages.</li>
+<li><strong>Answer:</strong> put those passages into the context and let the model answer from them.</li>
+</ol>
+<p>"Premium plan" and "Pro subscription" end up near each other, so the right passage is found.</p>
+<h2 id="memory-carrying-things-across-conversations">Memory: carrying things across conversations</h2>
+<p>Each new conversation starts with an empty context. A <strong>memory system</strong> stores information that's worth keeping across sessions, and loads it into the context when a new session starts.</p>
+<p>The simplest version is a document you maintain by hand: your preferences, your project's conventions. <strong>Auto memory</strong> works the same way, but the agent does the upkeep. After a conversation, it picks out what seems worth remembering (preferences you mentioned, project rules, mistakes it shouldn't repeat), writes them into a memory file, and that file is loaded at the start of the next session.</p>
+<p>It's worth knowing what your tool has decided to remember about you, and checking it now and then. The agent is making judgement calls about what matters.</p>
+<h2 id="skills-the-operating-manual">Skills: the operating manual</h2>
+<p>A <strong>skill</strong> loads a written procedure into the context: how to do a particular job, step by step, sometimes with scripts to run. At the start, Claude only sees each skill's name and one-line description. The full manual is loaded when a task matches.</p>
+<h2 id="side-by-side">Side by side</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What it loads into context</th>
+<th>When</th>
+<th>Use it when…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Function calling</strong></td>
+<td>The result of an action (weather, a file, a calculation)</td>
+<td>When the model asks for a tool</td>
+<td>The model needs fresh data or needs to <em>do</em> something</td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>Same as tools: their descriptions and results</td>
+<td>When a connected tool is used</td>
+<td>You want to connect existing services without custom wiring</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>Relevant passages from your documents</td>
+<td>When a question is asked</td>
+<td>The answer lives in a large body of documents</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td>Facts about you or your project</td>
+<td>At the start of each session</td>
+<td>Things should carry over between conversations</td>
+</tr>
+<tr>
+<td><strong>Skill</strong></td>
+<td>A procedure: how to do a task</td>
+<td>When the task matches its description</td>
+<td>You want a job done the same careful way every time</td>
+</tr>
+</tbody>
+</table>
+<p>These are often combined. A skill might tell Claude which tools to call, and in what order.</p>
+<h2 id="what-this-means-when-you-write-a-skill">What this means when you write a skill</h2>
+<ul>
+<li><strong>A skill is for "how", not "what".</strong> If you find yourself pasting large reference documents into <code>SKILL.md</code>, that's knowledge, and it may belong in a separate file the skill opens on demand, or in a RAG system.</li>
+<li><strong>Name the tools in your steps.</strong> If a step needs a tool or MCP connector, say which one and what to do with the result.</li>
+<li><strong>Don't use a skill as memory.</strong> Personal preferences that apply to everything belong in memory or project instructions, not in one task's manual.</li>
+<li><strong>Your description is your retrieval.</strong> Like RAG, skill loading depends on a match between the request and a short text. Write the description in the words people actually use.</li>
+</ul>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Nearly every technique here is a way of putting the right text into the model's context at the right time.</li>
+<li>Function calling lets the model request actions; MCP standardises how tools are connected.</li>
+<li>RAG uses embeddings to find passages by meaning, not exact words, then answers from them.</li>
+<li>Memory carries information across sessions; skills carry procedures for specific tasks.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#the-one-idea-underneath-all-of-them">The one idea underneath all of them</a></li><li><a href="#function-calling-letting-the-model-act">Function calling: letting the model "act"</a></li><li><a href="#mcp-a-standard-plug-for-tools">MCP: a standard plug for tools</a></li><li><a href="#rag-looking-things-up-before-answering">RAG: looking things up before answering</a></li><li><a href="#memory-carrying-things-across-conversations">Memory: carrying things across conversations</a></li><li><a href="#skills-the-operating-manual">Skills: the operating manual</a></li><li><a href="#side-by-side">Side by side</a></li><li><a href="#what-this-means-when-you-write-a-skill">What this means when you write a skill</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><a href="/skill-library/resources/context-is-everything/">← Context is everything: how an LLM decides what to write</a><a href="/skill-library/resources/harness-dont-ask-the-model/">Harness: don&#x27;t ask the model to check what code can check →</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overfitting, Generalization and Regularization, Explained · Skill Workshop</title>
+<meta name="description" content="Why a model that aces training can fail on new data, and how to stop it.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/overfitting-and-regularization/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Overfitting, Generalization and Regularization, Explained · Skill Workshop">
+<meta property="og:description" content="Why a model that aces training can fail on new data, and how to stop it.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/overfitting-and-regularization/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#llm-notebook">LLM Notebook</a> / <span>ML Crash Course notes</span></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">LLM Notebook · ML Crash Course notes · 7 min read</p><h1>Overfitting, Generalization and Regularization, Explained</h1><p class="lede">Why a model that aces training can fail on new data, and how to stop it.</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>A model that scores perfectly on the data it trained on can still fail the moment it meets the real world. That gap between "works in the lab" and "works out there" is one of the most important ideas in machine learning.</p>
+<p>This last part of my Machine Learning Crash Course notes covers how to test a model honestly, what overfitting is, and how regularization keeps a model from memorizing instead of learning.</p>
+<h2 id="why-split-data-into-training-validation-and-test-sets">Why split data into training, validation and test sets?</h2>
+<p>You can't judge a model on the same examples it learned from. That would be like marking students on the exact questions they practised. So the data is divided:</p>
+<p><img alt="Splitting a dataset into training, validation and test sets" src="../../assets/articles/fig-39.png" />
+<em>Splitting a dataset into training, validation and test sets. Source: Google, <a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course</a>, CC BY 4.0.</em></p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Training set</strong></td>
+<td>The model learns its weights from this</td>
+</tr>
+<tr>
+<td><strong>Validation set</strong></td>
+<td>You check progress and tune settings (like learning rate) during development</td>
+</tr>
+<tr>
+<td><strong>Test set</strong></td>
+<td>A final, untouched check at the end</td>
+</tr>
+</tbody>
+</table>
+<p>Dividing examples between these sets is a zero-sum game. Every example you put in the test set is one the model can't learn from, and vice versa. That is the central trade-off.</p>
+<h3 id="what-makes-a-good-test-or-validation-set">What makes a good test (or validation) set?</h3>
+<p>It should meet all of these:</p>
+<ul>
+<li><strong>Large enough</strong> to give statistically significant results.</li>
+<li><strong>Representative of the dataset as a whole.</strong> Don't pick a test set with different characteristics from the training set.</li>
+<li><strong>Representative of the real-world data</strong> the model will meet in actual use.</li>
+<li><strong>Zero duplicates</strong> of examples in the training set. Otherwise the model is just recalling answers it has already seen.</li>
+</ul>
+<h2 id="what-is-overfitting">What is overfitting?</h2>
+<p><strong>Overfitting</strong> means building a model that matches (memorizes) the training set so closely that it fails to make correct predictions on new data. It is like an invention that performs well in the lab but is worthless in the real world.</p>
+<p><strong>Generalization</strong> is the opposite: a model that makes good predictions on new data it hasn't seen.</p>
+<p><img alt="Overfitting: training loss keeps falling while validation loss starts to rise" src="../../assets/articles/fig-40.png" />
+<em>Overfitting: training loss keeps falling while validation loss starts to rise. Source: Google, <a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course</a>, CC BY 4.0.</em></p>
+<h3 id="when-can-a-model-generalize">When can a model generalize?</h3>
+<p>Generalization rests on three conditions:</p>
+<ol>
+<li><strong>Examples are independently and identically distributed.</strong> They are drawn the same way and don't influence each other.</li>
+<li><strong>The dataset is stationary.</strong> It doesn't change significantly over time.</li>
+<li><strong>The partitions share the same distribution.</strong> Training, validation, test and real-world examples are statistically similar.</li>
+</ol>
+<p>Social scientists will recognize these as sampling assumptions, and will know how often the social world breaks them. Language shifts, behaviour changes, and the people in your data may not be the people the model is later used on. A model trained on one population and deployed on another breaks condition 3.</p>
+<h2 id="how-does-regularization-fight-overfitting">How does regularization fight overfitting?</h2>
+<p>Instead of only minimizing loss, a regularized model minimizes:</p>
+<pre><code>loss + complexity
+</code></pre>
+<p>The idea: a simpler model that fits slightly worse often generalizes better than a complex one that fits the training data perfectly.</p>
+<h3 id="l2-regularization">L2 regularization</h3>
+<p>One way to measure complexity is <strong>L2 regularization</strong>: complexity is the sum of the squares of the model's weights. Big weights are penalized heavily, so the model is pushed to keep weights small unless a feature really earns its influence.</p>
+<h3 id="the-regularization-rate-lambda">The regularization rate (lambda)</h3>
+<p>Model developers control how much complexity matters by multiplying it by a number called the <strong>regularization rate</strong>, written λ (lambda):</p>
+<pre><code>minimize:  loss + λ × complexity
+</code></pre>
+<ul>
+<li><strong>High λ:</strong> strong push towards simple models. Too high, and the model is oversimplified (this is one cause of prediction bias).</li>
+<li><strong>Low λ:</strong> weak push. Too low, and overfitting returns.</li>
+</ul>
+<h3 id="early-stopping">Early stopping</h3>
+<p><strong>Early stopping</strong> is a regularization method that doesn't calculate complexity at all. You simply end training after a limited number of steps, while loss is still falling, before the model has fully converged. The model stops before it has had time to memorize the training data.</p>
+<p>The trade-off is that the model never fully converges on the training data, which is the point.</p>
+<h2 id="how-do-learning-rate-and-regularization-rate-interact">How do learning rate and regularization rate interact?</h2>
+<p>These two settings tend to pull weights in opposite directions:</p>
+<ul>
+<li>A <strong>high learning rate</strong> often pulls weights away from zero.</li>
+<li>A <strong>high regularization rate</strong> pulls weights towards zero.</li>
+</ul>
+<p>Tuning a model means finding the balance point between the two, where the model learns enough from the data without memorizing it.</p>
+<h2 id="what-this-means-when-you-write-a-skill">What this means when you write a skill</h2>
+<p>A skill can overfit too. If you only test it on the three examples you used while writing it, you are grading it on its training set. Keep a separate set of test prompts you never look at while editing, and include messy, real-world requests unlike your examples. If the skill passes your favourites but fails the new ones, it has memorized your examples rather than learned the task. Long lists of very specific rules are the skill equivalent of high complexity; a few clear principles often generalize better.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Use separate <strong>training, validation and test sets</strong>; a good test set is large, representative and has no duplicates of training data.</li>
+<li><strong>Overfitting</strong> is memorizing the training data; <strong>generalization</strong> is doing well on new data.</li>
+<li>Generalization assumes independent, identically distributed, stationary data with matching partitions.</li>
+<li><strong>Regularization</strong> minimizes loss plus complexity; <strong>L2</strong> penalizes large weights, scaled by the <strong>regularization rate λ</strong>; <strong>early stopping</strong> halts training before full convergence.</li>
+<li>Learning rate and regularization rate pull in opposite directions, so tune them together.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#why-split-data-into-training-validation-and-test-sets">Why split data into training, validation and test sets?</a></li><li><a href="#what-is-overfitting">What is overfitting?</a></li><li><a href="#how-does-regularization-fight-overfitting">How does regularization fight overfitting?</a></li><li><a href="#how-do-learning-rate-and-regularization-rate-interact">How do learning rate and regularization rate interact?</a></li><li><a href="#what-this-means-when-you-write-a-skill">What this means when you write a skill</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><a href="/skill-library/resources/data-and-features/">← Features, Labels and Data Quality in Machine Learning</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

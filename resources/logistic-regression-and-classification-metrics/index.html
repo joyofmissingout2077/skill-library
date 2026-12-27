@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logistic Regression, Precision, Recall and AUC: A Plain-English Guide · Skill Workshop</title>
+<meta name="description" content="From a score to a yes or no, and how precision, recall and AUC judge it.">
+<link rel="canonical" href="https://joyofmissingout2077.github.io/skill-library/resources/logistic-regression-and-classification-metrics/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Logistic Regression, Precision, Recall and AUC: A Plain-English Guide · Skill Workshop">
+<meta property="og:description" content="From a score to a yes or no, and how precision, recall and AUC judge it.">
+<meta property="og:url" content="https://joyofmissingout2077.github.io/skill-library/resources/logistic-regression-and-classification-metrics/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F6F0">
+<link rel="icon" type="image/png" href="/skill-library/assets/grace-cat-64.png">
+<link rel="apple-touch-icon" href="/skill-library/assets/grace-cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/skill-library/assets/style.css?v=0dd7f6c9">
+<link rel="stylesheet" href="/skill-library/assets/minimal.css?v=3a49c5fb">
+<script>try{var m=localStorage.getItem('reading-mode');if(m==='eye'||m==='night')document.documentElement.dataset.mode=m}catch(e){}</script>
+
+</head>
+<body data-page="resources/">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="top">
+  <div class="modes" role="group" aria-label="Reading mode">
+    <button class="mode-btn" type="button" data-mode="eye" aria-pressed="false" title="Eye-care mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="sr-only">Eye-care mode</span></button>
+    <button class="mode-btn" type="button" data-mode="night" aria-pressed="false" title="Night mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="sr-only">Night mode</span></button>
+  </div>
+  <nav class="nav" aria-label="Main"><a href="/skill-library/">Home</a><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/" aria-current=page>Skill Workshop</a><a href="/skill-library/pro/">Pro</a><a href="/skill-library/about/">About</a></nav>
+</header>
+<div class="lamp" id="lamp" data-endpoint="" data-gform="{&quot;action&quot;: &quot;https://docs.google.com/forms/d/e/1FAIpQLScDFYcgyxYSzNpi5qQCAhO7kHfMeUmsz7J92VSNvm6SyZDGTw/formResponse&quot;, &quot;fields&quot;: {&quot;type&quot;: &quot;entry.1241490579&quot;, &quot;message&quot;: &quot;entry.329111907&quot;, &quot;email&quot;: &quot;entry.1396407127&quot;, &quot;page&quot;: &quot;entry.1847325453&quot;}}">
+  <div class="lamp-wire" aria-hidden="true"></div>
+  <div class="lamp-shade" aria-hidden="true"><span class="lamp-bulb"></span></div>
+  <button class="lamp-cord fb-cat" id="lampCord" aria-expanded="false" aria-controls="lampPanel" title="Feedback"><span class="lamp-string"></span><span class="lamp-knob"></span>
+    <svg class="cat-svg" viewBox="0 0 170 96" aria-hidden="true"><g filter="url(#rough)">
+      <path class="fill" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+      <path d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+      <path class="fill" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+      <ellipse class="fill" cx="40" cy="86" rx="10" ry="5"/><ellipse class="fill" cx="64" cy="86" rx="10" ry="5"/>
+      <path class="closed" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+      <circle class="open" cx="38" cy="52" r="2.6"/><circle class="open" cx="58" cy="52" r="2.6"/>
+      <path d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+    </g><text class="zz" x="86" y="20">z</text><text class="zz z2" x="98" y="10">z</text></svg>
+    <span class="lamp-label">Feedback?</span></button>
+  <div class="lamp-glow" aria-hidden="true"></div>
+  <form class="lamp-panel" id="lampPanel" hidden data-form="feedback">
+    <p class="lamp-title">Tell me what you think</p>
+    <p class="lamp-sub">What's useful, what's confusing, what's missing. It comes straight to me.</p>
+    <label class="sr-only" for="fbMsg">Your feedback</label>
+    <textarea id="fbMsg" name="message" rows="4" required placeholder="This page / skill would be better if…"></textarea>
+    <label class="sr-only" for="fbEmail">Email (optional)</label>
+    <input id="fbEmail" name="email" type="email" placeholder="Email, if you'd like a reply (optional)">
+    <button class="btn btn-ink" type="submit">Send</button>
+    <p class="form-note" role="status"></p>
+  </form>
+</div>
+<main id="main">
+
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/skill-library/resources/">Skill Workshop</a> / <a href="/skill-library/resources/#llm-notebook">LLM Notebook</a> / <span>ML Crash Course notes</span></nav>
+<article class="lesson-page">
+  <header><p class="eyebrow">LLM Notebook · ML Crash Course notes · 8 min read</p><h1>Logistic Regression, Precision, Recall and AUC: A Plain-English Guide</h1><p class="lede">From a score to a yes or no, and how precision, recall and AUC judge it.</p></header>
+  <div class="lesson-grid">
+    <div class="prose"><p>Many AI systems don't just predict a number. They decide: spam or not spam, fraud or not fraud, flag this post or leave it. Every one of those decisions hides a choice about which mistakes we are willing to live with.</p>
+<p>This part of my Machine Learning Crash Course notes covers how a model produces a probability, how that becomes a yes/no answer, and how to tell whether the answers are any good.</p>
+<h2 id="how-does-logistic-regression-produce-a-probability">How does logistic regression produce a probability?</h2>
+<p><strong>Logistic regression</strong> is a model that outputs a probability: a value always between 0 and 1.</p>
+<p>Take a spam classifier. If it reads an email and outputs 0.932, that means a 93.2% probability that the email is spam.</p>
+<p>The trick is the <strong>sigmoid function</strong> ("sigmoid" means s-shaped). The model first calculates an ordinary linear equation, which can give any number from very negative to very positive. That number then goes into the sigmoid, which squashes it into the range 0 to 1.</p>
+<pre><code>z = bias + weight1 × feature1 + weight2 × feature2 + ...
+probability = sigmoid(z) = 1 / (1 + e^(−z))
+</code></pre>
+<p><img alt="The sigmoid function squeezes any input into a value between 0 and 1" src="../../assets/articles/fig-27.png" />
+<em>The sigmoid function squeezes any input into a value between 0 and 1. Source: Google, <a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course</a>, CC BY 4.0.</em></p>
+<h3 id="odds-and-log-odds">Odds and log-odds</h3>
+<p><strong>Odds</strong> is the probability of success divided by the probability of failure: p / (1 − p). If an event has a 90% chance of success and a 10% chance of failure, the odds are 0.9 / 0.1 = 9, or "9 to 1".</p>
+<p><strong>Log-odds</strong> is simply the logarithm of the odds. (The base can be any number greater than 1; the natural log is usual.) The log-odds function is the inverse of the sigmoid. Put another way, the linear part of the model, z, is predicting the log-odds.</p>
+<h3 id="log-loss">Log loss</h3>
+<p>Logistic regression does not use squared loss. It uses <strong>log loss</strong>, which looks at the logarithm of the predicted probability for the true answer, not just the distance between prediction and data. The effect: a model that is confidently wrong (says 0.99 spam when the email is fine) is punished very heavily.</p>
+<h2 id="how-does-a-probability-become-a-yesno-answer">How does a probability become a yes/no answer?</h2>
+<p><strong>Classification</strong> is the task of predicting which class (category) an example belongs to. To turn a probability into a class, you pick a <strong>classification threshold</strong>.</p>
+<p>Say the threshold is 0.75. Any email scoring above 0.75 is labelled "spam" (the <strong>positive class</strong>); everything else is "not spam" (the <strong>negative class</strong>). Our 0.932 email is spam.</p>
+<p>The threshold is set by people, not learned by the model. Move it and you change who gets flagged.</p>
+<h2 id="what-is-a-confusion-matrix">What is a confusion matrix?</h2>
+<p>Once the model makes yes/no calls, we compare them with the <strong>ground truth</strong> (the real answers). There are four possible outcomes:</p>
+<p><img alt="A confusion matrix for a spam classifier: true and false positives and negatives" src="../../assets/articles/fig-29.png" />
+<em>A confusion matrix for a spam classifier: true and false positives and negatives. Source: Google, <a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course</a>, CC BY 4.0.</em></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Actually spam</th>
+<th>Actually not spam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Predicted spam</strong></td>
+<td>True positive (TP)</td>
+<td>False positive (FP): a false alarm</td>
+</tr>
+<tr>
+<td><strong>Predicted not spam</strong></td>
+<td>False negative (FN): a miss</td>
+<td>True negative (TN)</td>
+</tr>
+</tbody>
+</table>
+<p>From these four counts come the main metrics.</p>
+<h2 id="accuracy-precision-or-recall">Accuracy, precision or recall?</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td>(TP + TN) / all</td>
+<td>What share of all calls were right?</td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td>TP / (TP + FP)</td>
+<td>When the model says "spam", how often is it right?</td>
+</tr>
+<tr>
+<td><strong>Recall</strong> (true positive rate)</td>
+<td>TP / (TP + FN)</td>
+<td>Of all real spam, how much did the model catch?</td>
+</tr>
+</tbody>
+</table>
+<p>Accuracy sounds like the obvious choice, but it misleads on <strong>imbalanced data</strong>. If only 1% of cases are positive, a model that always says "no" is 99% accurate and completely useless. When actual positives are rare, recall is the more meaningful metric, because it measures whether the model finds them.</p>
+<p>Precision improves as false positives go down; recall improves as false negatives go down. The two often pull against each other: raise the threshold and precision usually rises while recall falls, and the reverse.</p>
+<h2 id="what-do-roc-and-auc-show">What do ROC and AUC show?</h2>
+<p>The <strong>ROC curve</strong> (receiver operating characteristic) plots the true positive rate against the <strong>false positive rate</strong> (FPR, the share of real negatives wrongly flagged) at every possible threshold. <strong>AUC</strong> is the area under that curve.</p>
+<p><img alt="Two ROC curves: AUC 0.65 versus AUC 0.93" src="../../assets/articles/fig-35.png" />
+<em>Two ROC curves: AUC 0.65 versus AUC 0.93. Source: Google, <a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course</a>, CC BY 4.0.</em></p>
+<ul>
+<li>AUC of 0.5 means the model does no better than chance.</li>
+<li>AUC closer to 1.0 means better separation of the two classes.</li>
+<li>AUC is useful for comparing two models, as long as the dataset is roughly balanced. The model with the larger area is generally better.</li>
+</ul>
+<p><img alt="An ROC curve with three candidate thresholds, A, B and C" src="../../assets/articles/fig-34.png" />
+<em>An ROC curve with three candidate thresholds, A, B and C. Source: Google, <a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course</a>, CC BY 4.0.</em></p>
+<h3 id="choosing-a-threshold-points-a-b-and-c">Choosing a threshold: points A, B and C</h3>
+<p>Each point on the curve is a threshold. Which one you choose depends on what mistakes cost:</p>
+<ul>
+<li><strong>Point A</strong> (low FPR, lower TPR): choose this when false alarms are very costly, even though you will miss some real positives.</li>
+<li><strong>Point C</strong> (highest TPR): choose this when false alarms are cheap but misses are very costly.</li>
+<li><strong>Point B</strong>: when the two costs are roughly equal, it offers a balance.</li>
+</ul>
+<p>This is where a sociologist's eye helps. "Costly" for whom? A false positive in fraud detection might freeze an innocent person's account; a false negative might cost a bank money. Choosing the threshold is choosing who bears the error.</p>
+<h2 id="what-causes-prediction-bias">What causes prediction bias?</h2>
+<p><strong>Prediction bias</strong> means the average of the model's predictions differs from the average of the real labels. If 5% of emails are spam but the model predicts 15% on average, something is off. Common causes:</p>
+<ul>
+<li>Biases or noise in the data, including biased sampling for the training set</li>
+<li>Too-strong regularization, so the model is oversimplified and loses necessary complexity</li>
+<li>Bugs in the training pipeline</li>
+<li>Features that are not sufficient for the task</li>
+</ul>
+<h2 id="what-this-means-when-you-write-a-skill">What this means when you write a skill</h2>
+<p>When you test a skill, decide which mistake matters more. For a skill that flags risky contract clauses, a miss (false negative) is worse than an extra flag, so aim for recall. For a skill that auto-sends emails, a wrong send (false positive) is worse, so aim for precision. Write that priority into the skill's instructions and into your test checklist.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Logistic regression passes a linear equation through a <strong>sigmoid</strong> to get a probability between 0 and 1; it is trained with <strong>log loss</strong>.</li>
+<li>A human-chosen <strong>threshold</strong> turns that probability into a class.</li>
+<li><strong>Accuracy</strong> misleads on imbalanced data; <strong>precision</strong> and <strong>recall</strong> tell you which kind of mistake the model makes.</li>
+<li><strong>ROC/AUC</strong> compare models across all thresholds; picking point A, B or C depends on the cost of each error.</li>
+<li><strong>Prediction bias</strong> often points back to the data, the features, the pipeline or over-regularization.</li>
+</ul></div>
+    <aside class="toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#how-does-logistic-regression-produce-a-probability">How does logistic regression produce a probability?</a></li><li><a href="#how-does-a-probability-become-a-yesno-answer">How does a probability become a yes/no answer?</a></li><li><a href="#what-is-a-confusion-matrix">What is a confusion matrix?</a></li><li><a href="#accuracy-precision-or-recall">Accuracy, precision or recall?</a></li><li><a href="#what-do-roc-and-auc-show">What do ROC and AUC show?</a></li><li><a href="#what-causes-prediction-bias">What causes prediction bias?</a></li><li><a href="#what-this-means-when-you-write-a-skill">What this means when you write a skill</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></aside>
+  </div>
+  <nav class="pager"><a href="/skill-library/resources/loss-and-gradient-descent/">← Loss, Gradient Descent and Learning Rate, Explained Simply</a><a href="/skill-library/resources/data-and-features/">Features, Labels and Data Quality in Machine Learning →</a></nav>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot-cols">
+    <div><div class="foot-brand">Your Skill Library</div><p>Skills that package the method inside your work. Free and open source.</p></div>
+    <div><b>Library</b><a href="/skill-library/skills/">Catalog</a><a href="/skill-library/insights/">Insights</a><a href="/skill-library/resources/">Skill Workshop</a><a href="/skill-library/pro/">Pro</a></div>
+    <div><b>Elsewhere</b><a href="https://joyofmissingout2077.github.io/work-from-home-/">Personal site</a><a href="https://www.linkedin.com/newsletters/7422191016994217984/">Newsletter</a></div>
+    <div><b>Help</b><a href="/skill-library/pro/#faq">FAQ</a><a href="/skill-library/skills/#request">Request a skill</a></div>
+  </div>
+  <p class="foot-note">© 2026 Linge (Grace) Guo · Free skills are open source under the MIT license</p>
+</footer>
+<script src="/skill-library/assets/app.js?v=4ce767ff" defer></script>
+</body>
+</html>

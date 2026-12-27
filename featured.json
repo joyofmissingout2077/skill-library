@@ -1,0 +1,22 @@
+{
+  "skills": [
+    {
+      "name": "human-writing",
+      "tagline": "Takes the AI tone out of a draft, and keeps every fact",
+      "summary": "Finds the patterns that make a draft read as machine-written and rewrites them plainly, with a list of what changed.",
+      "url": "https://joyofmissingout2077.github.io/skill-library/skills/human-writing/"
+    },
+    {
+      "name": "socratic-tutor",
+      "tagline": "Learn a topic by being asked, not told",
+      "summary": "Only asks questions. Makes you recall what you know and use it on new problems, until it clicks.",
+      "url": "https://joyofmissingout2077.github.io/skill-library/skills/socratic-tutor/"
+    },
+    {
+      "name": "meeting-to-action-points",
+      "tagline": "Turns a meeting into a summary, action points and who needs to do what",
+      "summary": "A short summary, action points with owners and dates, and what other people need to do next.",
+      "url": "https://joyofmissingout2077.github.io/skill-library/skills/meeting-to-action-points/"
+    }
+  ]
+}
