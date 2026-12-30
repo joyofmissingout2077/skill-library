@@ -834,3 +834,8 @@ html.has-dot.dot-on .cursor-dot, html.has-dot.dot-on .cursor-glow { opacity: 1; 
 .cursor-dot { transition: opacity .3s, background-color .15s; }
 .cursor-dot.on-link { background: var(--ink); }
 .cursor-glow.on-link { opacity: 0 !important; }
+/* the dot stays ink all the time, with a soft dark glow; night mode flips both to light */
+.cursor-dot, .cursor-dot.on-link { background: var(--ink); }
+.cursor-glow, .cursor-glow.on-link { opacity: inherit; background: radial-gradient(circle, rgba(17,17,17,.10) 0%, rgba(17,17,17,.04) 40%, rgba(17,17,17,0) 70%); }
+html.has-dot.dot-on .cursor-glow.on-link { opacity: 1 !important; }
+:root[data-mode="night"] .cursor-glow, :root[data-mode="night"] .cursor-glow.on-link { background: radial-gradient(circle, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 40%, rgba(255,255,255,0) 70%); }
