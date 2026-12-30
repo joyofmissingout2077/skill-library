@@ -793,8 +793,8 @@ body[data-page="about/"] .fb-cat { display: none; }
   html.has-dot, html.has-dot * { cursor: none !important; }
 }
 .cursor-dot, .cursor-glow { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; border-radius: 50%; opacity: 0; transition: opacity .3s; will-change: transform; }
-.cursor-dot { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: #5FBF6A; }
-.cursor-glow { width: 260px; height: 260px; margin: -130px 0 0 -130px; z-index: 9998;
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #5FBF6A; }
+.cursor-glow { width: 200px; height: 200px; margin: -100px 0 0 -100px; z-index: 9998;
   background: radial-gradient(circle, rgba(95,191,106,.22) 0%, rgba(95,191,106,.08) 40%, rgba(95,191,106,0) 70%); }
 :root[data-mode="night"] .cursor-glow { background: radial-gradient(circle, rgba(120,210,130,.20) 0%, rgba(120,210,130,.07) 40%, rgba(120,210,130,0) 70%); }
 html.has-dot.dot-on .cursor-dot, html.has-dot.dot-on .cursor-glow { opacity: 1; }
