@@ -839,3 +839,15 @@ html.has-dot.dot-on .cursor-dot, html.has-dot.dot-on .cursor-glow { opacity: 1; 
 .cursor-glow, .cursor-glow.on-link { opacity: inherit; background: radial-gradient(circle, rgba(17,17,17,.10) 0%, rgba(17,17,17,.04) 40%, rgba(17,17,17,0) 70%); }
 html.has-dot.dot-on .cursor-glow.on-link { opacity: 1 !important; }
 :root[data-mode="night"] .cursor-glow, :root[data-mode="night"] .cursor-glow.on-link { background: radial-gradient(circle, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 40%, rgba(255,255,255,0) 70%); }
+
+/* night mode: struck-out text sits on a dark amber mark so it stays readable */
+@keyframes hwBadNight { 0%, 30% { background: transparent; font-size: 1em; opacity: 1; } 36%, 50% { background: #4A3A22; font-size: 1em; text-decoration: line-through; text-decoration-color: #E08A5A; opacity: .85; } 58%, 100% { font-size: 0; opacity: 0; } }
+:root[data-mode="night"] .hw-text .bad { animation-name: hwBadNight; }
+/* night mode: sticky notes keep their yellow paper, so their text stays dark; white chips go dark */
+@keyframes pmNoteNight { 0% { opacity: 0; transform: translate(var(--x0), var(--y0)) rotate(var(--r0)); background: #4A3E17; } 4%, 30% { opacity: 1; transform: translate(var(--x0), var(--y0)) rotate(var(--r0)); background: #4A3E17; }
+  46%, 96% { opacity: 1; transform: translate(var(--x), var(--y)); background: var(--chip-bg); } 100% { opacity: 0; transform: translate(var(--x), var(--y)); } }
+@keyframes prdNoteNight { 0% { opacity: 0; transform: translate(var(--x0), var(--y0)) rotate(var(--r0)); background: #4A3E17; } 4%, 30% { opacity: 1; transform: translate(var(--x0), var(--y0)) rotate(var(--r0)); background: #4A3E17; }
+  46%, 96% { opacity: 1; transform: translate(var(--x), var(--y)); background: transparent; } 100% { opacity: 0; transform: translate(var(--x), var(--y)); } }
+:root[data-mode="night"] .pm .note { animation-name: pmNoteNight; color: var(--ink); }
+:root[data-mode="night"] .prd .note { animation-name: prdNoteNight; color: var(--ink); }
+:root[data-mode="night"] .mt-row .mchip { background: var(--chip-bg); color: var(--ink); }
