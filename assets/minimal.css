@@ -803,3 +803,9 @@ html.has-dot.dot-on .cursor-dot, html.has-dot.dot-on .cursor-glow { opacity: 1; 
 .skill-lines { background: none; }
 .skill-lines div { line-height: 1.55; padding: .75rem 0; border-top: 1px solid var(--rule); }
 .skill-lines div:last-child { border-bottom: 1px solid var(--rule); }
+
+/* the problem is one line, so it can be big */
+.pro-sec h2.pro-problem-title { font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.15; max-width: 24ch; }
+/* example cells can hold a short list */
+.ex-cell ul { margin: .2rem 0 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.ex-cell li { line-height: 1.5; }
