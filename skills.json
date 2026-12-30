@@ -83,7 +83,7 @@
     "summary": "Compares a few competitors on the same criteria, every point sourced, and says where each one wins.",
     "give": "Your product or market, the competitors to compare, and what the comparison is for",
     "get": "A sourced side-by-side grid, the leader on each criterion, a one-line profile per competitor, a bottom line and the gaps left to check",
-    "method": "Fixed criteria grid, every cell sourced and labeled as fact, company claim or inference",
+    "method": "Fixed criteria grid, every cell sourced and labeled by who says it (the vendor, a third party, your own customer data, or inference), plus the differences your product can defend",
     "access": "free",
     "field": "Marketing"
   },
@@ -93,8 +93,8 @@
     "tagline": "Finds what your product is really best at, and for whom",
     "summary": "Real alternatives, unique strengths and the customers who care most. Writing it all into key messages is the paid Value Proposition skill.",
     "give": "Product docs, customer interviews, reviews, sales and win/loss notes, competitor notes",
-    "get": "A positioning canvas (alternatives, unique attributes, value, best-fit customers, market category), one positioning statement, and the weak spots to validate",
-    "method": "April Dunford's positioning method: alternatives first, then unique value",
+    "get": "A one-sentence positioning, a brief for your copywriter, what it means for your next decisions, the top assumptions to check, and the working behind it (segments, alternatives, unique attributes, value, best-fit customers, market category)",
+    "method": "April Dunford's positioning method: best customers first, then alternatives and unique value",
     "access": "free",
     "field": "Marketing"
   },

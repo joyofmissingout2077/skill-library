@@ -68,11 +68,56 @@
     <h1>Research Question Grill</h1>
     <p class="skill-tag">Turns a vague topic into a research question you can answer</p>
     <p class="skill-sum">Interviews you one question at a time until a vague topic becomes a focused, answerable research question with scope, concepts and a falsifier.</p>
-    <dl class="skill-lines"><div><dt>Input</dt><dd>A topic or rough idea</dd></div><div><dt>Output</dt><dd>A research question brief: main and sub-questions, scope, concepts, falsifier, method fit, ready for sociology-deep-research</dd></div></dl><p class="soon-note"><b>Coming soon.</b> This skill will be free to install here once it is ready.</p>
+    <dl class="skill-lines"><div><dt>Input</dt><dd>A topic or rough idea</dd></div><div><dt>Output</dt><dd>A research question brief: main and sub-questions, scope, concepts, falsifier, method fit, ready for sociology-deep-research</dd></div></dl><div class="skill-actions"><a class="btn btn-ink" href="#install">Install</a><a class="btn btn-line" href="/skill-library/downloads/research-question-grill.zip">Download .zip</a></div>
   </header>
   
   
-  <section id="install" class="skill-sec"><h2>Install</h2><p class="soon-note"><b>Coming soon.</b></p></section><section class="skill-sec"><h2>How it works</h2><ol class="skill-steps"><li><b>The puzzle</b> <span>What do you want to explain or understand, and why does it matter? What surprised you? Done when there&#x27;s a puzzle, not just a topic.</span></li><li><b>The unit and scope</b> <span>Who or what is studied (people, organizations, platforms, countries, texts)? Where, and over what period? Done when population, place and time are concrete.</span></li><li><b>The concepts</b> <span>What are the 2–3 key concepts, and how would you observe each one? (&quot;Loneliness&quot; measured how? By a scale, by self-description, by behavior?) Done when each…</span></li><li><b>The type of question</b> <span>Descriptive (what is happening?), explanatory (why?), comparative (how do A and B differ?), or interpretive (what does it mean to people?).</span></li><li><b>The falsifier</b> <span>What finding would prove your current hunch wrong? If nothing could, the question is too loose.</span></li><li><b>Feasibility</b> <span>What data or access do you have, and what time and skills? Does the method fit the question type? Done when there&#x27;s a realistic route to an answer.</span></li></ol></section><section class="skill-sec"><h2>The full instructions</h2><p class="soon-note"><b>Coming soon.</b></p></section>
+  <section id="install" class="skill-sec"><h2>Install</h2><div class="install">
+  <div class="install-tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="web">Claude.ai / desktop</button>
+    <button role="tab" aria-selected="false" data-tab="cc">Claude Code</button>
+  </div>
+  <div class="install-pane" data-pane="web">
+    <ol><li><a href="/skill-library/downloads/research-question-grill.zip">Download research-question-grill.zip</a></li><li>In Claude, open <b>Settings → Capabilities → Skills</b> and click <b>Upload skill</b>.</li><li>Turn it on, and start with one of your own files.</li></ol>
+  </div>
+  <div class="install-pane" data-pane="cc" hidden>
+    <ol><li><a href="/skill-library/downloads/research-question-grill.zip">Download research-question-grill.zip</a></li><li>Unzip it into your skills folder:</li></ol>
+    <pre><code>unzip ~/Downloads/research-question-grill.zip -d ~/.claude/skills/</code></pre>
+    <button class="copy" data-copy="unzip ~/Downloads/research-question-grill.zip -d ~/.claude/skills/">Copy</button>
+  </div>
+</div></section><section class="skill-sec"><h2>How it works</h2><ol class="skill-steps"><li><b>The puzzle</b> <span>What do you want to explain or understand, and why does it matter? What surprised you? Done when there&#x27;s a puzzle, not just a topic.</span></li><li><b>The unit and scope</b> <span>Who or what is studied (people, organizations, platforms, countries, texts)? Where, and over what period? Done when population, place and time are concrete.</span></li><li><b>The concepts</b> <span>What are the 2–3 key concepts, how is each observed, and which scholarly debate does each join? Label your own proposals as suggestions.</span></li><li><b>The type of question</b> <span>Descriptive (what is happening?), explanatory (why?), comparative (how do A and B differ?), or interpretive (what does it mean to people?).</span></li><li><b>The falsifier</b> <span>What finding would weaken the user&#x27;s expectation about the current question? For descriptive or interpretive ones, ask what would surprise them and what…</span></li><li><b>Feasibility</b> <span>What data or access do you have, and what time and skills? Does the method fit the question type? Done when there&#x27;s a realistic route to an answer.</span></li></ol></section><section class="skill-sec"><details class="skill-full" open><summary>The full instructions</summary><div class="prose skill-md"><h1>Research Question Grill</h1>
+<p>A topic is not a question. This skill interviews the user, one question at a time, until "I'm interested in AI and loneliness" becomes a question someone could actually answer, and that could turn out to be wrong.</p>
+<h2>How to work</h2>
+<p>Read the user's material first; confirm what it settles. Ask for reviewer feedback and any required form. Correct wrong or unsourced claims in the material, such as statistics or a research gap, with a way to check each.</p>
+<p>Ask <strong>one question per message</strong>. Wait for the answer. Push back when an answer is vague ("young people" → which ages, where?). Stop asking once each item below is settled. After step 1, show a working question; update it each step.</p>
+<ol>
+<li><strong>The puzzle.</strong> What do you want to explain or understand, and why does it matter? What surprised you? Done when there's a puzzle, not just a topic.</li>
+<li><strong>The unit and scope.</strong> Who or what is studied (people, organizations, platforms, countries, texts)? Where, and over what period? Done when population, place and time are concrete.</li>
+<li><strong>The concepts.</strong> What are the 2–3 key concepts, how is each observed, and which scholarly debate does each join? Label your own proposals as suggestions. Done when each concept is defined and placed in a debate.</li>
+<li><strong>The type of question.</strong> Descriptive (what is happening?), explanatory (why?), comparative (how do A and B differ?), or interpretive (what does it mean to people?). Done when the user agrees which type it is.</li>
+<li><strong>The falsifier.</strong> What finding would weaken the user's expectation about the current question? For descriptive or interpretive ones, ask what would surprise them and what rival account fits. Done when the data could show such a finding.</li>
+<li><strong>Feasibility.</strong> What data or access do you have, and what time and skills? Does the method fit the question type? Done when there's a realistic route to an answer.</li>
+</ol>
+<p>Then write the brief.</p>
+<h2>Output template</h2>
+<pre><code class="language-markdown"># Research question brief
+
+**Main question:** &lt;one sentence, ending in a question mark&gt;
+**Sub-questions:** 1. … 2. … 3. …
+**Question type:** descriptive / explanatory / comparative / interpretive
+**Unit · place · period:** ...
+**Key concepts, how observed, debates joined:** ...
+**Current expectation:** ...
+**What would change it:** ...
+**Likely method and data:** ...
+**Risks:** &lt;predetermined answer, data access, scope too big&gt;
+**Next step:** e.g. run sociology-deep-research in SCOPING mode on this brief
+</code></pre>
+<h2>Rules</h2>
+<ul>
+<li>Shape the question; leave its answer to the research.</li>
+<li>Flag questions that reduce a structural problem to individual psychology, and ask whether that's intended.</li>
+</ul></div></details></section>
   <section class="skill-sec"><h2>Search terms</h2><p class="muted">research question, thesis topic, dissertation, research design, literature review</p></section>
   <section class="skill-sec"><h2>In the same folder</h2><div class="cards cards-3"><a class="card" href="/skill-library/skills/sociologist-literature-review/" data-field="research" data-name="sociologist-literature-review" style="--c:#3E6B8A">
   <svg class="sk-icon" viewBox="0 0 120 72" aria-hidden="true"><g filter="url(#rough)"><path d="M22 10h46v52H22z"/><path class="i2" d="M30 24l4 4 8-8M30 40l4 4 8-8M48 24h12M48 40h12"/><circle cx="84" cy="42" r="13"/><path d="M93 52l12 12"/><path class="g" d="M104 6v10M99 11h10"/></g></svg>
