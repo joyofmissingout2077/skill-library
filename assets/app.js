@@ -411,3 +411,15 @@
   };
   tick();
 })();
+
+/* animated cards rest on a frame with content, so nothing looks blank before hover */
+(() => {
+  const REST = 5200; // ms into each loop: most cards have their content on screen by now
+  const rest = () => document.querySelectorAll('.mcard:not(.playing)').forEach(c => {
+    if (c.matches(':hover') || c.dataset.rested) return;
+    c.getAnimations({ subtree: true }).forEach(a => { try { a.currentTime = REST; } catch (err) {} });
+    c.dataset.rested = '1';
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rest); else rest();
+  addEventListener('load', rest);
+})();
