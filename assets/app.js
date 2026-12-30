@@ -406,6 +406,7 @@
   const tick = () => {
     gx += (x - gx) * .18; gy += (y - gy) * .18;
     dot.style.transform = `translate(${x}px, ${y}px) scale(${big ? 1.7 : 1})`;
+    dot.classList.toggle('on-link', big); glow.classList.toggle('on-link', big);
     glow.style.transform = `translate(${gx}px, ${gy}px)`;
     requestAnimationFrame(tick);
   };
