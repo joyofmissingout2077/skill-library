@@ -809,3 +809,24 @@ html.has-dot.dot-on .cursor-dot, html.has-dot.dot-on .cursor-glow { opacity: 1; 
 /* example cells can hold a short list */
 .ex-cell ul { margin: .2rem 0 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
 .ex-cell li { line-height: 1.5; }
+
+/* examples: who the test user was, then one block in, one block out */
+.pro-ex .ex-lbl, .ex-side .ex-lbl { text-transform: none; letter-spacing: 0; font-size: .85rem; font-weight: 600; color: var(--ink); }
+.ex-title { font-size: 1.2rem; font-weight: 600; margin: .4rem 0 1rem; color: var(--ink); }
+.ex-setup { display: grid; gap: .55rem; margin: 0 0 1.4rem; max-width: 820px; }
+.ex-setup div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; }
+.ex-setup dt { font-size: .85rem; color: var(--ink-3); padding-top: .1rem; }
+.ex-setup dd { margin: 0; color: var(--ink-2); line-height: 1.6; }
+.ex-setup ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .2rem; }
+@media (max-width: 640px) { .ex-setup div { grid-template-columns: 1fr; gap: .1rem; } }
+.ex-ba { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: var(--card, #fff); }
+.ex-side { padding: 20px 22px; }
+.ex-side-after { background: #E4F1E7; border-left: 1px solid var(--rule); }
+:root[data-mode="night"] .ex-side-after { background: #233528; }
+.ex-cap { margin: .15rem 0 1rem; font-size: .88rem; color: var(--ink-3); }
+.ex-block + .ex-block { margin-top: 1rem; }
+.ex-block b { display: block; font-size: .92rem; margin-bottom: .3rem; }
+.ex-block ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
+.ex-block li { font-size: .95rem; line-height: 1.55; color: var(--ink); }
+.ex-side-before li { color: var(--ink-2); }
+@media (max-width: 760px) { .ex-ba { grid-template-columns: 1fr; } .ex-side-after { border-left: 0; border-top: 1px solid var(--rule); } }
