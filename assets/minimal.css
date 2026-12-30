@@ -787,3 +787,19 @@ body[data-page="about/"] .fb-cat { display: none; }
 .rule-no::before { content: ''; position: absolute; inset: 0; border-radius: 14px; z-index: -1; background: var(--tint-blue); filter: saturate(2.4) brightness(.94); }
 .rule:nth-child(6n+2) .rule-no::before { background: var(--tint-green); } .rule:nth-child(6n+3) .rule-no::before { background: var(--tint-yellow); }
 .rule:nth-child(6n+4) .rule-no::before { background: var(--tint-rose); } .rule:nth-child(6n+5) .rule-no::before { background: var(--tint-lilac); } .rule:nth-child(6n) .rule-no::before { background: var(--tint-sand); }
+
+/* the pointer: a small green dot with a soft glow behind it (drawn by app.js on mouse devices) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-dot, html.has-dot * { cursor: none !important; }
+}
+.cursor-dot, .cursor-glow { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; border-radius: 50%; opacity: 0; transition: opacity .3s; will-change: transform; }
+.cursor-dot { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: #5FBF6A; }
+.cursor-glow { width: 260px; height: 260px; margin: -130px 0 0 -130px; z-index: 9998;
+  background: radial-gradient(circle, rgba(95,191,106,.22) 0%, rgba(95,191,106,.08) 40%, rgba(95,191,106,0) 70%); }
+:root[data-mode="night"] .cursor-glow { background: radial-gradient(circle, rgba(120,210,130,.20) 0%, rgba(120,210,130,.07) 40%, rgba(120,210,130,0) 70%); }
+html.has-dot.dot-on .cursor-dot, html.has-dot.dot-on .cursor-glow { opacity: 1; }
+
+/* Input, Output and Method each get their own line, with space between */
+.skill-lines { background: none; }
+.skill-lines div { line-height: 1.55; padding: .75rem 0; border-top: 1px solid var(--rule); }
+.skill-lines div:last-child { border-bottom: 1px solid var(--rule); }

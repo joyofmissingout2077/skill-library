@@ -1,4 +1,4 @@
-// Grace's Skill Library — interactions. No dependencies.
+// Skill Library — interactions. No dependencies.
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -228,7 +228,7 @@
     }
     if (!endpoint) throw new Error('not-connected');
     if (/script\.google(usercontent)?\.com/.test(endpoint)) {
-      // Google Apps Script web app → appends a row to Grace's Google Sheet and emails her.
+      // Google Apps Script web app → appends a row to the Google Sheet and sends an email.
       // text/plain avoids a CORS preflight; the response is opaque, so a network error is the only failure we can see.
       await fetch(endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
       return;
@@ -386,4 +386,28 @@
   const cat = document.querySelector('.about-linecat'), cord = document.getElementById('lampCord');
   // the cord opens the lamp on pointerup or Enter, not on click, so the cat sends it an Enter
   if (cat && cord) cat.addEventListener('click', () => cord.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })));
+})();
+
+/* pointer: a small green dot with a soft glow, mouse devices only */
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement;
+  const dot = document.createElement('div'); dot.className = 'cursor-dot';
+  const glow = document.createElement('div'); glow.className = 'cursor-glow';
+  document.body.append(glow, dot);
+  root.classList.add('has-dot');
+  let x = -500, y = -500, gx = x, gy = y, big = false;
+  addEventListener('mousemove', ev => {
+    x = ev.clientX; y = ev.clientY;
+    big = !!ev.target.closest('a, button, summary, label, [role="tab"], input, textarea, select');
+    root.classList.add('dot-on');
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => root.classList.remove('dot-on'));
+  const tick = () => {
+    gx += (x - gx) * .18; gy += (y - gy) * .18;
+    dot.style.transform = `translate(${x}px, ${y}px) scale(${big ? 1.7 : 1})`;
+    glow.style.transform = `translate(${gx}px, ${gy}px)`;
+    requestAnimationFrame(tick);
+  };
+  tick();
 })();
