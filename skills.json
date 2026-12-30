@@ -6,7 +6,7 @@
     "summary": "Screens the papers, builds a synthesis matrix, finds the gap, and places your topic in the classic sociological traditions.",
     "give": "A social science topic or research question plus PDFs, reading notes or a reading list, or permission to search",
     "get": "A screening log, a synthesis matrix, themes organised by debate, the research gap, the classic theorists and works your topic connects to, and an outline for you to write from",
-    "method": "PRISMA-style screening, synthesis matrix, thematic synthesis by debate, placement in classic sociological theory",
+    "method": "PRISMA-style screening (the standard flow for logging which papers were kept or dropped, and why), synthesis matrix, thematic synthesis by debate, placement in classic sociological theory",
     "access": "free",
     "field": "Academic Research"
   },
@@ -104,7 +104,7 @@
     "tagline": "Writes a full landing page, section by section",
     "summary": "Turns your product info, audience and offer into full landing page copy, section by section, with headline variants to test.",
     "give": "Product info or brief, who the page is for, the offer, and any value proposition, positioning, reviews or case studies",
-    "get": "Hero headline, subhead and CTA, problem, solution, benefits, proof, objections/FAQ, final CTA, and 3 headline variants with test hypotheses",
+    "get": "Hero headline, subhead and call to action (CTA), problem, solution, benefits, proof, objections/FAQ, final CTA, and 3 headline variants with test hypotheses",
     "method": "Message hierarchy, PAS (Problem–Agitate–Solve), objection handling",
     "access": "free",
     "field": "Marketing"
@@ -115,7 +115,7 @@
     "tagline": "Turns one piece into a version for every channel",
     "summary": "Turns one article, report, webinar or newsletter into LinkedIn, X, newsletter, carousel, video and email versions that keep the same message.",
     "give": "One source piece (article, report, webinar transcript, newsletter, podcast notes) and the channels you post on",
-    "get": "The key message, a version per channel, and a message integrity check table confirming each keeps the core claim, audience and CTA",
+    "get": "The key message, a version per channel, and a message integrity check table confirming each keeps the core claim, audience and call to action",
     "method": "Key message extraction, per-channel adaptation, message integrity check",
     "access": "free",
     "field": "Marketing"
@@ -171,7 +171,7 @@
     "summary": "A short summary, action points with owners and dates, and what other people need to do next.",
     "give": "Meeting transcript, recording notes, Teams/Slack/Zoom chat log, your own notes",
     "get": "A short summary, decisions, action points (owner, due date, done when), requests for people outside the meeting with who will ask them, and open questions",
-    "method": "Decision log + RACI-style ownership",
+    "method": "Decision log + RACI-style ownership (who is Responsible, Accountable, Consulted, Informed)",
     "access": "free",
     "field": "Meetings, Memos & Reports"
   },
@@ -192,7 +192,7 @@
     "tagline": "Turns a feature idea and feedback into a problem-first PRD",
     "summary": "Turns a feature idea, user feedback or research notes into a problem-first PRD with jobs-to-be-done and prioritised requirements.",
     "give": "A feature idea, user feedback, interview notes, research notes, support tickets",
-    "get": "A PRD: problem statement, target users and JTBD, goals and non-goals, success metrics, must/should/could requirements, user flow, risks and open questions",
+    "get": "A PRD (product requirements document): problem statement, target users and their jobs to be done, goals and non-goals, success metrics, must/should/could requirements, user flow, risks and open questions",
     "method": "Problem framing before solutions, Jobs-to-be-Done, MoSCoW prioritisation",
     "access": "free",
     "field": "Product Management"
@@ -202,7 +202,7 @@
     "call": "PD-02",
     "tagline": "Turns an approved PRD into user stories engineers can build",
     "summary": "Turns an approved PRD or feature description into an engineering-ready spec with Given/When/Then acceptance criteria.",
-    "give": "An approved PRD, a feature description, design notes",
+    "give": "An approved PRD (product requirements document), a feature description, design notes",
     "get": "User stories with Given/When/Then acceptance criteria, edge cases, empty/loading/error states, analytics events, dependencies, rollout plan and open questions",
     "method": "User stories + Gherkin-style acceptance criteria (Given/When/Then)",
     "access": "free",
@@ -214,7 +214,7 @@
     "tagline": "Reviews a product or screen the way a UX expert would",
     "summary": "Critiques a product, feature, prototype or screenshots against the user's job, Nielsen's 10 heuristics and severity.",
     "give": "A product, feature, prototype, screen recording or screenshots, plus the target user and goal",
-    "get": "A structured critique: JTBD fit, usability issues by Nielsen's 10 heuristics, value clarity, friction points ranked by severity, and the top 3 concrete fixes",
+    "get": "A structured critique: jobs-to-be-done fit, usability issues by Nielsen's 10 heuristics, value clarity, friction points ranked by severity, and the top 3 concrete fixes",
     "method": "Jobs-to-be-Done fit + Nielsen's 10 usability heuristics + severity rating",
     "access": "free",
     "field": "Product Management"
@@ -281,7 +281,7 @@
     "summary": "Turns a job description and your CV into a realistic mock interview with feedback on every answer.",
     "give": "Target role and company, the job description, your CV, and the interview type (behavioural, case, PM, group interview)",
     "get": "A competency map, a mock interview one question at a time, feedback per answer, model answer outlines from your real experience, and a prep list",
-    "method": "STAR method, competency-based interviewing",
+    "method": "STAR method (Situation, Task, Action, Result), competency-based interviewing",
     "access": "free",
     "field": "Interview & CV"
   },
@@ -291,8 +291,8 @@
     "tagline": "Checks your CV against the job and rewrites weak bullets",
     "summary": "Turns your CV and a target job description into a match review, bullet-by-bullet impact check and rewrites that use only your real facts.",
     "give": "Your CV or resume and the job description you're applying for",
-    "get": "A JD keyword and skill match, impact rating for each bullet, structure and ATS readability fixes, rewritten bullets, and questions for missing metrics",
-    "method": "JD requirement and keyword matching, action + result + metric bullet writing (XYZ formula)",
+    "get": "A JD keyword and skill match, impact rating for each bullet, structure and fixes for applicant tracking systems (ATS), rewritten bullets, and questions for missing metrics",
+    "method": "JD requirement and keyword matching, action + result + metric bullet writing (the XYZ formula: accomplished X, measured by Y, by doing Z)",
     "access": "free",
     "field": "Interview & CV"
   },
@@ -302,8 +302,8 @@
     "tagline": "Turns how you work into an SOP, and then into your own skill",
     "summary": "Asks how you do your work step by step, finds the pattern, writes it as an SOP, and turns the SOP into a Claude skill.",
     "give": "A job you repeat, described in your own words, with 1 to 3 real examples of what goes in and what comes out",
-    "get": "An SOP (SIPOC, numbered steps with owners and checks, common mistakes, open questions), then a ready-to-install SKILL.md and a 3-case test plan",
-    "method": "SIPOC + step, owner and check format + 4-part skill anatomy",
+    "get": "An SOP (a SIPOC map of suppliers, inputs, process, outputs and customers; numbered steps with owners and checks; common mistakes; open questions), then a ready-to-install SKILL.md and a 3-case test plan",
+    "method": "SIPOC (suppliers, inputs, process, outputs, customers) + step, owner and check format + 4-part skill anatomy",
     "access": "free",
     "field": "Build Your Own Skills"
   }
